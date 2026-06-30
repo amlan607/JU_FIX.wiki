@@ -14,3 +14,7 @@
 | Oywon Islam                    |    370     |
 | Ziad Muhammad Tahzeeb Rahman   |    375     |
 | Shadman Rahman                 |    376     |
+
+## 6. Assets
+
+This section lists the visual and audio assets required for the project. These assets will support the main screens, user interactions, feedback, and overall presentation of the game/application.
