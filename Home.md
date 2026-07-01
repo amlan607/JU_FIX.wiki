@@ -17,7 +17,7 @@
 
 ## Overview
 
-The \*\*JU Medical Centre Automation System is a comprehensive digital healthcare management platform designed to modernize and automate the daily operations of the Jahangirnagar University Medical Centre. The project aims to replace the existing manual processes with an efficient, secure, and user-friendly system that improves healthcare service delivery for students, faculty members, doctors, pharmacists, and administrative staff.
+The JU Medical Centre Automation System is a comprehensive digital healthcare management platform designed to modernize and automate the daily operations of the Jahangirnagar University Medical Centre. The project aims to replace the existing manual processes with an efficient, secure, and user-friendly system that improves healthcare service delivery for students, faculty members, doctors, pharmacists, and administrative staff.
 
 The system focuses on streamlining patient management, appointment scheduling, doctor availability, digital prescriptions, electronic health records, pharmacy inventory management, emergency ambulance coordination, and notification services within a single integrated platform.
 
