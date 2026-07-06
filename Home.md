@@ -54,9 +54,7 @@ flowchart TD
 
     J --> K([End])
 ```
-# Project Flow / Doctor Duty Roster & Availability Module Flow
 
-‘‘‘mermaid flowchart TD A[Doctor Login] --> B{Authentication} B -- Invalid Credentials --> A B -- Valid Credentials --> C[Doctor Dashboard] C --> D[Duty Roster] D --> E[View Current Schedule] D --> F[Update Availability] D --> G[Modify Duty Schedule] F --> H{Validate Schedule} G --> H H -- Conflict Found --> D H -- Valid Schedule --> I[Save Changes] I --> J[Update Appointment Availability] J --> C C --> K[Logout] ‘‘‘
 ## 4. User Interface
 
 This section describes the visual details, states, and feedback (visual + sound) for each core screen.
