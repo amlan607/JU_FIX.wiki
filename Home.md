@@ -23,7 +23,7 @@ The system focuses on streamlining patient management, appointment scheduling, d
 
 By digitizing medical centre operations, the platform reduces paperwork, minimizes waiting time, enhances communication among stakeholders, and provides quick access to critical medical information while maintaining data security and privacy.
 
-### &#x20;6. Assets
+##6. Assets
 
 ###### 
 
