@@ -1,163 +1,180 @@
-# Team Information
+# JU_FIX — Project Flow Design Document
 
-## Team Name
+**Project:** JU_FIX — Digitalization of Jahangirnagar University Medical Center
+**Repository:** https://github.com/amlan607/JU_FIX
 
-**JU\_FIX**
+---
 
-## Team Members
+## 1. Team and Title Details
 
-|Name|Student ID|
-|-|:-:|
-|Mir Mohaiminul Islam|350|
-|Amlan Dutta Rahul|360|
-|Sher Ali|364|
-|Oywon Islam|370|
-|Ziad Muhammad Tahzeeb Rahman|375|
-|Shadman Rahman|376|
+**Project Title:** JU_FIX — JU Medical Center Digitalization Platform
 
-## Overview
+| Name | Role |
+|---|---|
+| Ziad Muhammad Tahzeeb Rahman | UI / Design Flow |
+| _(teammate)_ | _(role — fill in)_ |
+| _(teammate)_ | _(role — fill in)_ |
+| _(teammate)_ | _(role — fill in)_ |
+| _(teammate)_ | _(role — fill in)_ |
+| _(teammate)_ | _(role — fill in)_ |
 
-The JU Medical Centre Automation System is a comprehensive digital healthcare management platform designed to modernize and automate the daily operations of the Jahangirnagar University Medical Centre. The project aims to replace the existing manual processes with an efficient, secure, and user-friendly system that improves healthcare service delivery for students, faculty members, doctors, pharmacists, and administrative staff.
+> Team members: replace the placeholder rows above with your name and assigned task (1 of 6).
 
-The system focuses on streamlining patient management, appointment scheduling, doctor availability, digital prescriptions, electronic health records, pharmacy inventory management, emergency ambulance coordination, and notification services within a single integrated platform.
+---
 
-By digitizing medical centre operations, the platform reduces paperwork, minimizes waiting time, enhances communication among stakeholders, and provides quick access to critical medical information while maintaining data security and privacy.
+## 2. Overview of the Project
 
-# Project Flow / Screens
+JU_FIX is a web-based healthcare management platform that digitalizes the manual, paper-based operations of the Jahangirnagar University Medical Center. It gives students, faculty, officers, and staff a single portal to book appointments, take a digital queue token, receive e-prescriptions, request medical certificates, and raise emergencies — while doctors and admins get real-time rosters, EHR access, inventory tracking, and reporting dashboards.
 
-The following flow diagram represents the workflow of the **Admin Dashboard & Reporting** module in the JU_FIX Medical Center Automation System. It illustrates how an administrator securely accesses the dashboard, manages user accounts, monitors system activities, generates reports, and reviews audit logs. Validation and authorization checks are included to ensure secure system operation.
+- **Target platform:** Responsive web app (desktop + mobile browser), role-based access (Patient, Doctor, Pharmacist, Admin).
+- **Visual style:** Clean clinical UI — white/light-blue background, JU institutional green/teal accent, card-based layouts, high-contrast status badges (e.g. token status, prescription status).
+- **Audio style:** Short, non-intrusive notification chimes only — for new token call, appointment confirmation, and emergency alert (no background audio/music, this is a utility app not a game).
 
-```mermaid
-flowchart TD
-    A([Start]) --> B[Admin Login]
-    B --> C{Authenticated?}
-    C -- No --> D[Show Login Error] --> B
-    C -- Yes --> E[Admin Dashboard]
+---
 
-    E --> F[User Management]
-    E --> G[System Dashboard]
-    E --> H[Reports]
-    E --> I[Audit Logs]
-    E --> J([Logout])
+## 3. Project Flow — Screens and Flow
 
-    F -->|Create / Update / Deactivate / Delete User| F1[Perform Action] --> E
+Basic screen states and the triggers that move a user between them:
 
-    G -->|View Students / Doctors / Appointments / Pending / Activities| G1[Display Data] --> E
+```
+                [Login / Register]
+                        |
+                 (successful login)
+                        v
+                 [Role Router]
+        -----------------------------------
+        |            |            |       |
+   [Patient       [Doctor      [Pharmacist [Admin
+    Dashboard]    Dashboard]   Dashboard]  Dashboard]
+        |              |            |         |
+   click "Book"   click "Roster" click "Stock" click "Reports"
+        v              v            v         v
+ [Appointment    [Duty Roster  [Inventory  [Analytics /
+  Booking]        Editor]       Management] User Mgmt]
+        |
+   (confirm slot)
+        v
+ [Token / Queue
+  Screen]  <---- "clicked refresh" / auto-poll ----
+        |
+ (token called)
+        v
+ [Consultation - Doctor issues]
+        |
+        v
+ [Digital Prescription View] --"download/print"--> [PDF Export]
+        |
+        v
+ [Feedback / Complaint Form] --"submit"--> [Confirmation Toast]
 
-    H --> H1[Select Report Type & Date Range]
-    H1 --> H2{Valid Input?}
-    H2 -- No --> H3[Show Validation Error] --> H1
-    H2 -- Yes --> H4[Generate Report]
-    H4 -->|View / Export PDF / Export Excel| H5[Deliver Report] --> E
-
-    I -->|View / Filter / Search / Download| I1[Show Logs] --> E
-
-    J --> K([End])
+ From any dashboard:
+   "clicked Emergency button" -> [Emergency Request / Ambulance Coordination]
+   "clicked Certificate" -> [Medical Certificate & Sick Leave Request]
+   "clicked Bell icon" -> [Notifications Panel]
+   "clicked Logout" -> [Login / Register]
 ```
 
-## 5. Usage (System Mechanics and Flow)
+---
 
-This section describes the main user interactions and the sequence of events that occur within the JU Medical Centre Automation System.
+## 4. User Interface *(individual contribution — Ziad, UI)*
 
-### User Login
+This section describes the visual details, states, and feedback (visual + sound) for each core screen.
 
-Users log in using their university credentials. After successful authentication, the system verifies the user's role (Student, Doctor, Pharmacist, or Administrator) and redirects them to the appropriate dashboard. If authentication fails, an error message is displayed.
+**Initial mockup — Patient Dashboard**
 
-### Appointment Booking
+![Patient Dashboard initial mockup](images/patient-dashboard-mockup.png)
 
-Students select an available doctor and consultation time. The system checks the doctor's availability before confirming the appointment. After a successful booking, an appointment confirmation is generated and a notification is sent to the student.
+*Low-fidelity wireframe: top nav (logo, notifications, avatar), quick-action cards (Book Appointment, My Token, Prescriptions, Certificate), always-visible Emergency banner, and a Recent Activity feed. Colour and spacing shown here are placeholders for the final visual pass.*
 
-### Doctor Consultation and Prescription
+### 4.1 Login / Register Screen
+- **Visual:** Centered card on a soft-teal gradient background, JU crest at top, tabs for "Student/Staff Login" vs "Doctor/Admin Login". Input fields have inline validation (red outline + helper text on error).
+- **Sound:** None on load; a short "error tick" (150 ms) on failed login.
 
-During a consultation, the doctor reviews the patient's medical history and creates a digital prescription. The prescription is securely stored in the patient's electronic medical record and becomes available to the pharmacy for medicine dispensing.
+### 4.2 Patient Dashboard
+- **Visual:** Top nav bar (logo, notification bell, profile avatar). Below it, quick-action cards: "Book Appointment", "My Token", "Prescriptions", "Request Certificate", "Emergency" (red-accented card, always visible). A vertical activity feed shows recent visits.
+- **Visual change:** Emergency card pulses subtly (slow opacity animation) to stay noticeable without being distracting.
 
-### Medical Record Management
+### 4.3 Doctor Duty Roster Screen
+- **Visual:** Weekly calendar grid; each doctor's shift is a colored block (color = department). Currently "on duty now" doctors are marked with a green dot + "Available" badge; off-duty greyed out.
+- **Interaction:** Hovering/tapping a block shows a popover with doctor name, chamber/room number, and remaining slot count.
 
-Each consultation updates the patient's electronic health record. Authorized users can view previous diagnoses, prescriptions, and uploaded medical reports while maintaining data privacy and security.
+### 4.4 Appointment Booking Screen
+- **Visual:** Step form — (1) choose department → (2) choose doctor/slot from live roster → (3) confirm. Selected slot highlighted in the same green used on the roster screen for visual consistency.
+- **Sound:** Soft confirmation chime (single rising tone) on successful booking; a toast "Appointment Confirmed" slides in from the top-right.
 
-### Pharmacy Workflow
+### 4.5 Token / Queue Screen
+- **Visual:** Large token number display (e.g. "Now Serving: B-014", "Your Token: B-021"), progress bar showing estimated wait, auto-refreshing every 15s (spinner icon during refresh).
+- **Sound:** Distinct two-tone "ding-dong" chime plays when the patient's own token is called, alongside a colour flash (card border flashes green) — this is the most important feedback moment in the whole flow.
 
-Pharmacists receive digital prescriptions, verify medicine availability, and update the medicine inventory. The system displays stock status and generates alerts when medicine quantities become low or unavailable.
+### 4.6 Digital Prescription View
+- **Visual:** Document-style card mimicking a real prescription pad (doctor's letterhead, patient info block, medicine table with dosage/frequency/duration columns, doctor's digital signature image). "Download PDF" and "Share" buttons pinned to the bottom.
+- **Sound:** None (silent, read-focused screen).
 
-### Emergency Ambulance Request
+### 4.7 Pharmacy / Medicine Inventory Screen (Pharmacist role)
+- **Visual:** Searchable/sortable stock table; rows below reorder threshold are highlighted amber, out-of-stock rows highlighted red with a "Reorder" button.
+- **Sound:** Short alert tone when a scanned/dispensed item drops below the reorder threshold.
 
-In emergency situations, users can submit an ambulance request through the system. The request is forwarded to the responsible staff, emergency information is displayed, and the ambulance service is notified.
+### 4.8 EHR (Electronic Health Record) Viewer
+- **Visual:** Timeline layout — each past visit is a collapsible entry (date, doctor, diagnosis, prescription link). Doctor-only edit mode shows an "Add Note" pencil icon.
+- **Sound:** None.
 
-### Notification System
+### 4.9 Medical Certificate & Sick Leave Request
+- **Visual:** Simple form (reason, date range, supporting note) → status badge afterward: *Pending* (grey), *Approved* (green), *Rejected* (red).
+- **Sound:** Notification chime when status changes (delivered via the Notification Panel, 4.11).
 
-The system automatically sends notifications for appointment reminders, prescription availability, emergency updates, medicine stock alerts, and administrative announcements to keep users informed.
+### 4.10 Emergency Request & Ambulance Coordination
+- **Visual:** Full-screen red-accented takeover (deliberately different from the rest of the calm UI, to signal urgency) with one large "Request Ambulance Now" button, live status stepper: *Requested → Dispatched → Arriving → Arrived*.
+- **Sound:** Urgent repeating alert tone while status = Requested/Dispatched, distinct from all other in-app sounds; stops once status reaches "Arriving".
 
-### Error and Success Handling
+### 4.11 Notification & Reminder Panel
+- **Visual:** Slide-out panel from the bell icon; unread items have a teal dot; grouped by "Today" / "Earlier".
+- **Sound:** Single soft "pop" per new notification while the app is open.
 
-Successful operations, such as appointment booking or profile updates, generate confirmation messages. Invalid actions or system failures display appropriate error messages to guide the user.
+### 4.12 Feedback & Complaint Screen
+- **Visual:** Star rating + free-text box + optional category tag (Doctor, Pharmacy, Facility, Other). Submission collapses into a thank-you state in place (no page reload).
+- **Sound:** Light confirmation tick on submit.
 
+### 4.13 Admin Dashboard & Reporting
+- **Visual:** KPI tiles at top (today's appointments, tokens served, low-stock items, open complaints), charts below (weekly patient volume, top complaint categories). Consistent card/tile style shared with the Patient Dashboard for visual continuity across roles.
+- **Sound:** None (data-dense, non-transactional screen).
 
-## 6. Assets
+---
 
-This section lists the basic assets needed for the JU Medical Centre Automation System. These assets will support the main screens, user actions, medical workflows, pharmacy services, ambulance requests, and notification features.
+## 5. Usage
 
-### Required Image Assets
+- **Booking flow:** selecting a slot locks it optimistically in the UI, then confirms against the server; on conflict (slot taken), the UI reverts and re-highlights the roster for a new pick.
+- **Token flow:** a token is issued only after a confirmed appointment or a valid walk-in check-in; calling the "next" token updates every connected patient's queue screen in real time (poll or websocket).
+- **Prescription flow:** a prescription is only generated after a doctor closes a consultation; once generated it is immutable (edits create a new versioned entry, not an overwrite) to preserve the EHR audit trail.
+- **Certificate flow:** every state change (Pending → Approved/Rejected) fires a notification to the requesting user.
+- **Emergency flow:** an emergency request is the only action accessible without going through the normal dashboard "menu" depth — it must always be reachable in at most one tap/click from anywhere in the app.
 
-* JU Medical Centre logo
-* Jahangirnagar University logo
-* Homepage or welcome screen banner
-* Default user profile image
-* Dashboard illustrations for students, doctors, pharmacists, and administrators
-* Empty state image for pages with no records
-* Success and error message icons
+---
 
-### Required UI Icons
+## 6. Assets Needed
 
-* Dashboard icon
-* Patient profile icon
-* Appointment icon
-* Doctor availability icon
-* Prescription icon
-* Medical record icon
-* Pharmacy icon
-* Medicine stock icon
-* Ambulance icon
-* Emergency alert icon
-* Notification icon
-* Search, edit, delete, and logout icons
+**Images**
+- JU institutional logo / crest
+- Role icons: Patient, Doctor, Pharmacist, Admin
+- Quick-action icons: appointment/calendar, token/queue, prescription/document, certificate, ambulance/emergency, feedback/star, notification bell
+- Status badge icon set: pending / approved / rejected / available / unavailable / low-stock / out-of-stock
+- Doctor signature placeholder graphic (for prescription template)
+- Department icons (Medicine, Dental, Gynae, Emergency, etc.)
+- Empty-state illustrations (no appointments, no notifications, empty queue)
 
-### Required Document Assets
+**Sounds**
+- Success/confirmation chime (booking, certificate submit, feedback submit)
+- Error tick (failed login/validation)
+- Token-called two-tone chime
+- Low-stock alert tone (pharmacist view)
+- Notification "pop"
+- Emergency repeating alert tone (distinct, higher urgency than all others)
 
-* Digital prescription template
-* Appointment confirmation slip template
-* Patient medical record template
-* Emergency case form template
-* Medical report upload placeholder
-* Doctor signature placeholder
+---
 
-### Required Pharmacy Assets
+## Change Log
 
-* Medicine item icon
-* Medicine category icons, such as tablet, syrup, injection, and first aid
-* Stock available icon
-* Low stock warning icon
-* Out of stock icon
+| Date | Author | Change |
+|---|---|---|
+| 2026-07-06 | Ziad Muhammad Tahzeeb Rahman | Created page; added Section 4 (User Interface) — screens, visual states, and sounds for all core JU_FIX flows; drafted Section 3 flow diagram and Section 6 asset list |
 
-### Required Emergency and Notification Assets
-
-* Ambulance request icon
-* Emergency contact icon
-* Location marker icon
-* Appointment reminder icon
-* Prescription ready notification icon
-* Medicine stock alert icon
-* General announcement icon
-
-### Optional Sound Assets
-
-* Notification sound
-* Appointment confirmation sound
-* Emergency alert sound
-* Error sound
-
-### Asset Notes
-
-* Actual image, icon, or sound files are not required at this stage.
-* Assets should be simple, professional, and suitable for a university medical centre system.
-* Icons should be clear enough for students, doctors, pharmacists, and administrative staff to understand quickly.
-* Emergency-related assets should be visually noticeable.
+> Each teammate: add a row here every time you edit the page, so individual contribution is traceable for grading.
