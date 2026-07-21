@@ -1,4 +1,4 @@
-# 6. Assets
+#
 
 This section lists the basic assets needed for the JU Medical Centre Automation System. These assets will support the main screens, user actions, medical workflows, pharmacy services, ambulance requests, and notification features.
 
