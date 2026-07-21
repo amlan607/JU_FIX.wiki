@@ -1,4 +1,4 @@
-# 8. Documentation Tools and Strategy
+#
 
 The JU_FIX documentation will be maintained as a scalable, searchable, and team-friendly knowledge base suitable for students, doctors, pharmacy staff, administrators, developers, and future contributors.
 
