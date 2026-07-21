@@ -1,4 +1,4 @@
-# 3. Data Flow Diagram
+# Data Flow Diagram
 
 The following Data Flow Diagram provides a system-level view of how information moves between the main users, core processes, and data stores of the **JU_FIX Medical Centre Automation System**. It complements the Admin Dashboard workflow shown above and does not replace any existing project flow.
 
