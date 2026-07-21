@@ -1,4 +1,4 @@
-# 5. Usage (System Mechanics and Flow)
+#
 
 This section describes the main user interactions and the sequence of events that occur within the JU Medical Centre Automation System.
 
