@@ -1,4 +1,4 @@
-# 7. Coding Standards and Documentation Guidelines
+#
 
 Based on everyone's suggestions, here's the finalized draft. If there are no objections, I'll start transferring this into the Git Wiki.
 
