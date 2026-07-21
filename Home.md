@@ -1,4 +1,4 @@
-![alt](url)# Team Information
+# Team Information
 
 ## Team Name
 
