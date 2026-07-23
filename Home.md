@@ -1,6 +1,5 @@
 Welcome to the JU_FIX wiki!
 
-Welcome to the JU_FIX wiki!
 
 # Team Information
 
