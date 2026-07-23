@@ -1,12 +1,52 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>JU_FIX — Meeting 01</h1><blockquote><p><strong>Project Meeting Record</strong><br><strong>Date:</strong> 23 June 2026<br><strong>Time:</strong> 8:30 PM – 9:30 PM</p></blockquote><hr><h2>Attendees</h2><ul><li><p><strong>Mohaiminul</strong> (<code inline="">MI</code>)</p></li><li><p><strong>Oywon</strong> (<code inline="">OI</code>)</p></li><li><p><strong>Shadman</strong> (<code inline="">SR</code>)</p></li><li><p><strong>Ziad</strong> (<code inline="">ZT</code>)</p></li><li><p><strong>Sher</strong> (<code inline="">SA</code>)</p></li><li><p><strong>Amlan</strong> (<code inline="">AD</code>)</p></li></ul><hr><h2>Decisions</h2><p>The following decisions were made during the meeting:</p><h3>Technology Stack</h3>
-Area | Decision
--- | --
-Primary Language | Python
-Frontend | React
-Backend | FastAPI
+# JU_FIX — Meeting 01
 
-<hr><h2>Meeting Summary</h2><p>The team finalized the initial technology stack for JU_FIX and assigned research tasks related to coding standards and documentation tools. The results of these tasks will be used to establish consistent development and documentation practices for the project.</p></body></html><!--EndFragment-->
-</body>
-</html>
+> **Project Meeting Record**  
+> **Date:** 23 June 2026  
+> **Time:** 8:30 PM – 9:30 PM
+
+---
+
+## Attendees
+
+- **Mohaiminul** (`MI`)
+- **Oywon** (`OI`)
+- **Shadman** (`SR`)
+- **Ziad** (`ZT`)
+- **Sher** (`SA`)
+- **Amlan** (`AD`)
+
+---
+
+## Decisions
+
+The following decisions were made during the meeting.
+
+### Technology Stack
+
+| Area | Decision |
+| --- | --- |
+| **Primary Language** | Python |
+| **Frontend** | React |
+| **Backend** | FastAPI |
+
+### Team & Development Process
+
+- The project team consists of **six members**, with responsibilities divided according to assigned roles.
+- Three team members were assigned to research **coding standards** and **coding documentation tools**.
+- The purpose of this research is to establish a **maintainable and professional development workflow**.
+- The findings will be reviewed and integrated into the project's **development guidelines and documentation process**.
+
+---
+
+## Action Items
+
+| Action Item | Assigned To | Target Date |
+| --- | --- | --- |
+| **Coding Standards Research** | AD, SR, OI | 28 June 2026 |
+| **Coding Documentation Tools Research** | MI, ZT, SA | 28 June 2026 |
+
+---
+
+## Meeting Summary
+
+The team finalized the initial technology stack for JU_FIX and assigned research tasks related to coding standards and documentation tools. The results of these tasks will be used to establish consistent development and documentation practices for the project.
