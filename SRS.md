@@ -2,7 +2,7 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Software Requirements Specification — JU_FIX</h1>
 <h2>1. Introduction</h2>
-<p>This document outlines the Functional and Non-Functional Requirements for the JU_FIX Medical Center Automation System. It serves as a reference for the development team to guide implementation, testing, and future enhancements, ensuring the system meets the operational, security, and performance needs of Jahangirnagar University's Medical Center.</p>
+<p>This document outlines the Functional Requirements for the JU_FIX Medical Center Automation System. It serves as a reference for the development team to guide implementation, testing, and future enhancements, ensuring the system meets the operational, security, and performance needs of Jahangirnagar University's Medical Center.</p>
 <hr>
 <h2>2. Functional Requirements</h2>
 <h3>FR-A: Accounts &amp; Authentication</h3>
@@ -20,6 +20,8 @@ FR-A8 | Users shall be able to view and edit their profile (name, photo, departm
 FR-A9 | Users shall be able to log out, invalidating the current session. | M
 
 
-<p><em>Priority key: M = Must-have, S = Should-have, C = Could-have</em></p></body></html><!--EndFragment-->
+<p><em>Priority key: M = Must-have, S = Should-have, C = Could-have, W = Won't-have (this phase)</em></p>
+<hr>
+</body></html><!--EndFragment-->
 </body>
 </html>
