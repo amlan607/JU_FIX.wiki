@@ -1,5 +1,5 @@
 
-###This section describes the core user interactions and the sequence of events that occur within the JU Medical Centre Automation System.
+### This section describes the core user interactions and the sequence of events that occur within the JU Medical Centre Automation System.
 
 ### User Login
 
