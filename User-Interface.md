@@ -1,3 +1,8 @@
+# UI Design Documentation
+
+This page documents the UI designs developed for the assigned JU_FIX features.
+
+---
 # Feedback & Complaint Management and Digital Prescription Management
 **Md Sher Ali**  
 
@@ -300,11 +305,6 @@ Final page-layout designs for the assigned JU_FIX features.
 - [ ] Screenshots and implementation notes added to the Wiki
 - [ ] Code follows Prettier, ESLint, JSDoc/TSDoc, DRY, KISS, single-responsibility rules
 
-# UI Design Documentation
-
-This page documents the UI designs developed for the assigned JU_FIX features.
-
----
 
 # Feature 1: Walk-In Queue / Token System
 
@@ -322,11 +322,8 @@ Allows patients to register for a walk-in consultation by selecting a department
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
 
-```md
-![Walk-In Check-In](../images/walk-in-check-in.png)
-```
+![alt](url)
 
 ### Key Functionalities
 
