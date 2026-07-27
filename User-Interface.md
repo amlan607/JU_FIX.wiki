@@ -23,7 +23,7 @@ Allows new users to register for a JU_FIX account using their university ID and 
 > **📷 Insert UI Screenshot Here**
 
 ```md
-![Create Account](../images/create-account.png)
+![Create Account](images/01-create-account.png
 ```
 
 ### Key Functionalities
