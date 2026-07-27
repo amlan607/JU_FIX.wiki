@@ -913,3 +913,145 @@ Final page-layout designs for the assigned JU_FIX features.
 - [ ] Screenshots and implementation notes added to the Wiki
 - [ ] Code follows Prettier, ESLint, JSDoc/TSDoc, DRY, KISS, single-responsibility rules
 
+# Amlan Dutta Rahul — UI Interface Designs
+
+## Assigned Features
+
+- Admin Dashboard and Reporting
+- Medicine Inventory and Pharmacy Stock Management
+
+---
+
+## 1. Admin Dashboard
+
+`/admin/dashboard` · Administrator · Monitor the overall operational status of JU Medical Centre.
+
+**Admin Dashboard**
+
+Components: KPI cards · date range · operational trends · doctor workload · medicine/stock overview · complaints/emergencies · recent activity  
+Buttons: Generate Report · Export Summary · View Details · Review Urgent Items  
+States: partial widget failure, no data, loading, unauthorized metric, export failure  
+Mobile: two-column then one-column KPI cards; complex charts become accessible cards  
+API: `GET /api/admin/dashboard?from=&to=`  
+Rule: display only necessary aggregated data and avoid patient-level clinical content
+
+![Admin Dashboard](../images/amlan-dutta-rahul/01-admin-dashboard.png)
+
+---
+
+## 2. Report Builder
+
+`/admin/reports` · Administrator · Build filtered operational reports.
+
+**Report Builder**
+
+Components: report type · date range · department/status · optional doctor/medicine filters · preview/export · recent reports  
+Buttons: Generate Report · Preview · Export PDF · Export Spreadsheet  
+States: invalid range, no records, generating, export failure, ready  
+Mobile: one-column filters with a separate report preview  
+API: `POST /api/admin/reports` · `GET /api/admin/reports/:id` · `GET /api/admin/reports/:id/download?format=`  
+Rule: backend validates filters and data scope
+
+![Report Builder](../images/amlan-dutta-rahul/02-report-builder.png)
+
+---
+
+## 3. Report Detail
+
+`/admin/reports/:id` · Administrator · Review report summaries, records, and export information.
+
+**Report Detail**
+
+Components: metadata · summary cards · searchable/sortable table · pagination · export status  
+Buttons: Export PDF · Export Spreadsheet · Duplicate Report · Back  
+States: generating, failed/retry, expired file, empty, ready  
+Mobile: summary cards first; table rows become cards  
+API: `GET /api/admin/reports/:id` · `POST /api/admin/reports/:id/regenerate`  
+Rule: minimize identifiable clinical data in operational reports
+
+![Report Detail](../images/amlan-dutta-rahul/03-report-detail.png)
+
+---
+
+## 4. Inventory Dashboard and List
+
+`/pharmacy/inventory` · Pharmacist/Administrator · Search medicines and monitor pharmacy stock.
+
+**Inventory Dashboard and List**
+
+Components: KPI cards · search/filter/sort · inventory table/cards · status labels · pagination · export  
+Buttons: Add Medicine · Edit · View Transactions · Adjust Stock · Export  
+States: empty, no search result, expired/out of stock, loading/error, export failure  
+Mobile: two-column KPI cards; medicine rows become cards  
+API: `GET /api/medicines` · `GET /api/inventory/summary`  
+Rule: expired medicines remain blocked regardless of the UI
+
+![Inventory Dashboard and List](../images/amlan-dutta-rahul/04-inventory-dashboard-and-list.png)
+
+---
+
+## 5. Add or Edit Medicine
+
+`/pharmacy/inventory/new` · Pharmacist/Administrator · Create or update medicine and batch information.
+
+**Add or Edit Medicine**
+
+Components: medicine details · batch · quantity/unit · threshold · expiry · storage note · duplicate warning  
+Buttons: Save Medicine · Save and Add Another · Cancel  
+States: invalid/missing fields, duplicate batch, past expiry, negative quantity, saving/success/failure  
+Mobile: one-column full-screen form with sticky Save button  
+API: `POST /api/medicines` · `PUT /api/medicines/:id`  
+Rule: backend validates all fields and audits changes
+
+![Add or Edit Medicine](../images/amlan-dutta-rahul/05-add-or-edit-medicine.png)
+
+---
+
+## 6. Stock Adjustment and History
+
+`/pharmacy/inventory/:id/transactions` · Pharmacist/Administrator · Adjust stock quantities and review transaction history.
+
+**Stock Adjustment and History**
+
+Components: medicine summary · current quantity · filters · immutable transactions · adjustment modal  
+Buttons: Adjust Stock · Export Transactions · Back  
+States: negative-result prevention, concurrent change, no history, loading/export failure  
+Mobile: transaction history cards with a full-screen adjustment sheet  
+API: `GET /api/medicines/:id/transactions` · `POST /api/medicines/:id/adjustments`  
+Rule: every adjustment requires identity, reason, timestamp, and an audit record
+
+![Stock Adjustment and History](../images/amlan-dutta-rahul/06-stock-adjustment-and-history.png)
+
+---
+
+## 7. Low-Stock and Expiry Alerts
+
+`/pharmacy/inventory/alerts` · Pharmacist/Administrator · Prioritize low-stock, expired, and near-expiry medicine actions.
+
+**Low-Stock and Expiry Alerts**
+
+Components: alert tabs · severity · days to expiry · review status · urgency sorting  
+Buttons: Adjust Stock · Mark Reviewed · View Medicine · Export  
+States: no alerts, new alert, review failure, expired locked, loading/error  
+Mobile: urgency-sorted alert cards  
+API: `GET /api/inventory/alerts` · `PATCH /api/inventory/alerts/:id/review`  
+Rule: reviewing an alert never makes expired stock dispensable
+
+![Low-Stock and Expiry Alerts](../images/amlan-dutta-rahul/07-low-stock-and-expiry-alerts.png)
+
+---
+
+## 8. Pharmacy Report
+
+`/pharmacy/reports` · Pharmacist/Administrator · Generate reports on pharmacy stock, usage, dispensing, and expiry.
+
+**Pharmacy Report**
+
+Components: report filters · summary cards · preview table · export  
+Buttons: Generate · Export PDF · Export Spreadsheet  
+States: invalid range, no data, generating, export failure, complete  
+Mobile: stacked filters with the report preview below  
+API: `POST /api/pharmacy/reports` · `GET /api/pharmacy/reports/:id`  
+Rule: do not expose unnecessary patient clinical details
+
+![Pharmacy Report](../images/amlan-dutta-rahul/08-pharmacy-report.png)
