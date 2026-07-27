@@ -1,6 +1,6 @@
 # Md Sher Ali — Complete Product UI Design
 
-**Class roll:** 364  
+ 
 **Assigned feature 1:** Feedback and Complaint Management  
 **Assigned feature 2:** Digital Prescription Management
 
