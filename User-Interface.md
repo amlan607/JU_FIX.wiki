@@ -272,12 +272,37 @@ Final page-layout designs for the assigned JU_FIX features.
 `/doctor/schedule` · **Doctor** · Review assigned duty and request leave or shift change.
 
 <img width="1440" height="900" alt="07-doctor-weekly-schedule" src="https://github.com/user-attachments/assets/42ab3e03-cd26-413e-8a2f-8af29fd43d50" />
-- **Components:** weekly calendar · today marker · shift cards · upcoming shifts · request history
-- **Buttons:** Request Leave, Request Shift Change (secondary) · View Shift (primary)
-- **States:** no shift, pending/approved/rejected request, conflict, schedule changed, loading/error
-- **Mobile:** day strip, stacked shift cards
-- **API:** `GET /api/doctor/roster`, `POST /api/doctor/leave-requests`, `POST /api/doctor/shift-change-requests`
-- **Rule:** doctors request changes; only authorized admins publish
+### Components
+- Weekly calendar
+- Today marker
+- Shift cards
+- Upcoming shifts
+- Request history
+
+### Buttons
+- **Request Leave**
+- **Request Shift Change** *(Secondary)*
+- **View Shift** *(Primary)*
+
+### States
+- No shift assigned
+- Pending request
+- Approved request
+- Rejected request
+- Schedule conflict
+- Schedule updated
+- Loading
+- Error
+
+### Mobile
+- Horizontal day strip
+- Stacked shift cards
+
+### API Endpoints
+```http
+GET /api/doctor/roster
+POST /api/doctor/leave-requests
+POST /api/doctor/shift-change-requests
 
 ---
 
