@@ -20,11 +20,14 @@ Allows new users to register for a JU_FIX account using their university ID and 
 
 ### UI Preview
 
+<img width="1440" height="900" alt="01-create-account" src="https://github.com/user-attachments/assets/b5eb741b-1cad-4f24-84de-9760b5b6f8aa" />
+
+
+### UI Preview
+
 <img width="1372" height="796" alt="01-oywon-islam-ui-overview-board" src="https://github.com/user-attachments/assets/532088dd-ecb7-4bd0-94a0-dcaf5de72328" />
 
-```md
-![Create Account](images/01-create-account.png
-```
+
 
 ### Key Functionalities
 
@@ -44,11 +47,10 @@ Confirms a newly registered account through email link or SMS OTP before activat
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
+<img width="1440" height="900" alt="02-account-verification" src="https://github.com/user-attachments/assets/69e2a51a-8c79-47de-9284-b16f2f140455" />
 
-```md
-![Account Verification](../images/account-verification.png)
-```
+
+
 
 ### Key Functionalities
 
@@ -68,11 +70,12 @@ Authenticates existing users and routes them to their role-specific dashboard.
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
 
-```md
-![Login](../images/login.png)
-```
+<img width="1440" height="900" alt="03-login" src="https://github.com/user-attachments/assets/362391d9-3113-4083-9ffb-09e195fbdcf8" />
+<img width="1440" height="900" alt="01-create-account" src="https://github.com/user-attachments/assets/6eddaa56-5e12-4ae3-9f96-656f86920089" />
+
+
+
 
 ### Key Functionalities
 
@@ -92,11 +95,10 @@ Allows account holders to securely reset a forgotten password.
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
 
-```md
-![Password Recovery](../images/password-recovery.png)
-```
+<img width="1440" height="900" alt="04-password-recovery" src="https://github.com/user-attachments/assets/59ce8d80-58ae-47f6-a034-437ef0af1758" />
+
+
 
 ### Key Functionalities
 
@@ -124,11 +126,11 @@ Displays a centralized, in-app feed of all notifications received by the user.
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
 
-```md
-![Notification Centre](../images/notification-centre.png)
-```
+
+<img width="1440" height="900" alt="05-notification-centre" src="https://github.com/user-attachments/assets/282e539e-f5e9-482a-9c1c-d18389041c0e" />
+
+
 
 ### Key Functionalities
 
@@ -148,11 +150,9 @@ Allows users to configure how and when they receive reminders and alerts.
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
 
-```md
-![Reminder Preferences](../images/reminder-preferences.png)
-```
+<img width="1440" height="900" alt="06-reminder-preferences" src="https://github.com/user-attachments/assets/694ac7b4-a1de-467e-ad9e-83e54e812d3a" />
+
 
 ### Key Functionalities
 
