@@ -1,4 +1,4 @@
-![alt](url)Welcome to the JU_FIX wiki!
+Welcome to the JU_FIX wiki!
 
 <img width="512" height="512" alt="ju-fix-mark" src="https://github.com/user-attachments/assets/b9841daf-c742-4a80-a0bf-4a78dcc1d032" />
 
