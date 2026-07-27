@@ -773,8 +773,8 @@ Dispensing and stock deduction use one transaction; no complete EHR access.
 - [ ] Code follows Prettier, ESLint, JSDoc/TSDoc, DRY, KISS, and single-responsibility rules.
 
 
-# Mir Mohaiminul Islam — Complete Product UI Design
-
+# Appointment Booking & Scheduling
+Mir Mohaiminul Islam — Complete Product UI Design
 **Class roll:** 350
 **Assigned features:** Appointment Booking & Scheduling · Doctor Duty Roster & Availability
 
