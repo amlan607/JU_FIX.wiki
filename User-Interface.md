@@ -701,11 +701,7 @@ Provides doctors with controls to manage and operate their consultation queue.
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
-
-```md
-![Doctor Queue Console](../images/doctor-queue-console.png)
-```
+![Doctor Queue Console](images/ziad-muhammad-tahzeeb-rahman/03-doctor-queue-console.png)
 
 ### Key Functionalities
 
@@ -725,11 +721,7 @@ Allows administrators to monitor all active queues and manage queue operations.
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
-
-```md
-![Admin Queue Monitor](../images/admin-queue-monitor.png)
-```
+![Admin Queue Monitor](images/ziad-muhammad-tahzeeb-rahman/04-admin-queue-monitor.png)
 
 ### Key Functionalities
 
@@ -757,11 +749,7 @@ Allows patients to securely access and review their personal medical history.
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
-
-```md
-![Patient EHR Timeline](../images/patient-ehr-timeline.png)
-```
+![Patient EHR Timeline](images/ziad-muhammad-tahzeeb-rahman/05-patient-ehr-timeline.png)
 
 ### Key Functionalities
 
@@ -781,11 +769,7 @@ Provides doctors with comprehensive patient medical records during consultation.
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
-
-```md
-![Doctor EHR Detail](../images/doctor-ehr-detail.png)
-```
+![Doctor EHR Detail](images/ziad-muhammad-tahzeeb-rahman/06-doctor-ehr-detail.png)
 
 ### Key Functionalities
 
@@ -805,11 +789,7 @@ Allows doctors to create and update patient consultation records.
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
-
-```md
-![Add Clinical Record](../images/add-clinical-record.png)
-```
+![Add Clinical Record](images/ziad-muhammad-tahzeeb-rahman/07-add-clinical-record.png)
 
 ### Key Functionalities
 
@@ -829,11 +809,7 @@ Maintains a complete audit trail of medical record revisions and access history.
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
-
-```md
-![EHR Version & Access History](../images/ehr-version-history.png)
-```
+![EHR Version & Access History](images/ziad-muhammad-tahzeeb-rahman/08-ehr-version-and-access-history.png)
 
 ### Key Functionalities
 
@@ -842,3 +818,198 @@ Maintains a complete audit trail of medical record revisions and access history.
 3. Review access logs.
 4. Export audit metadata.
 5. Maintain record accountability.
+---
+
+# Feature 1 (Shadman): Medical Certificate & Sick Leave Request
+
+## Overview
+
+The Medical Certificate & Sick Leave Request module allows students to request medical certificates or sick leave documents, track request progress, and verify issued certificates through a secure workflow involving patients, doctors, and administrators.
+
+---
+
+## 1. Certificate / Sick Leave Request
+
+### Description
+
+Allows patients to submit a medical certificate or sick leave request for an eligible consultation.
+
+### UI Preview
+
+![Certificate Request](images/shadman-rahman/01-certificate-sick-leave-request.png)
+
+### Key Functionalities
+
+1. Select an eligible consultation.
+2. Choose request type.
+3. Specify leave duration and reason.
+4. Attach supporting documents.
+5. Submit or save the request as a draft.
+
+---
+
+## 2. My Certificate Requests
+
+### Description
+
+Enables patients to monitor submitted certificate requests and download approved documents.
+
+### UI Preview
+
+![My Certificate Requests](images/shadman-rahman/02-my-certificate-requests.png)
+
+### Key Functionalities
+
+1. View all submitted requests.
+2. Track approval status.
+3. View doctor's remarks.
+4. Open request details.
+5. Download approved certificates.
+
+---
+
+## 3. Doctor Certificate Review
+
+### Description
+
+Allows doctors to review, approve, or reject certificate and sick leave requests.
+
+### UI Preview
+
+![Doctor Certificate Review](images/shadman-rahman/03-doctor-certificate-review.png)
+
+### Key Functionalities
+
+1. Review pending requests.
+2. View consultation details.
+3. Approve and digitally sign certificates.
+4. Reject requests with remarks.
+5. Request additional clarification if required.
+
+---
+
+## 4. Public Certificate Verification
+
+### Description
+
+Allows authorized users to verify the authenticity of issued medical certificates without exposing confidential medical information.
+
+### UI Preview
+
+![Public Certificate Verification](images/shadman-rahman/04-public-certificate-verification.png)
+
+### Key Functionalities
+
+1. Verify certificates using a reference ID.
+2. Display verification status.
+3. Show issuing doctor's information.
+4. Display certificate issue date.
+5. Protect confidential medical records.
+
+---
+
+# Feature 2 (Shadman): Emergency Request & Ambulance Coordination
+
+## Overview
+
+The Emergency Request & Ambulance Coordination module enables users to submit emergency assistance requests while allowing responders to manage dispatch operations and monitor emergency progress in real time.
+
+---
+
+## 1. Emergency Request
+
+### Description
+
+Allows users to quickly submit an emergency assistance request with essential details.
+
+### UI Preview
+
+![Emergency Request](images/shadman-rahman/05-emergency-request.png)
+
+### Key Functionalities
+
+1. Submit emergency location.
+2. Specify emergency type.
+3. Provide emergency contact information.
+4. Include optional notes.
+5. Request immediate assistance.
+
+---
+
+## 2. Emergency Confirmation
+
+### Description
+
+Confirms emergency details before the request is submitted to prevent accidental activation.
+
+### UI Preview
+
+![Emergency Confirmation](images/shadman-rahman/06-emergency-confirmation.png)
+
+### Key Functionalities
+
+1. Review submitted information.
+2. Display privacy notice.
+3. Return to edit information.
+4. Confirm emergency request.
+5. Prevent duplicate submissions.
+
+---
+
+## 3. Live Emergency Status
+
+### Description
+
+Provides real-time updates on the progress of an emergency request.
+
+### UI Preview
+
+![Live Emergency Status](images/shadman-rahman/07-live-emergency-status.png)
+
+### Key Functionalities
+
+1. View emergency request status.
+2. Track response progress.
+3. Display timestamps.
+4. View assigned responder information.
+5. Contact emergency support if required.
+
+---
+
+## 4. Dispatcher / Admin Console
+
+### Description
+
+Provides emergency coordinators with tools to manage, prioritize, and dispatch emergency requests.
+
+### UI Preview
+
+![Dispatcher Console](images/shadman-rahman/08-dispatcher-admin-console.png)
+
+### Key Functionalities
+
+1. View active emergency requests.
+2. Prioritize critical incidents.
+3. Assign emergency responders.
+4. Update emergency status.
+5. Record operational notes.
+
+---
+
+## 5. Emergency History
+
+### Description
+
+Maintains a historical record of completed emergency requests for reporting and analysis.
+
+### UI Preview
+
+![Emergency History](images/shadman-rahman/09-emergency-history.png)
+
+### Key Functionalities
+
+1. Browse completed emergency requests.
+2. Filter historical records.
+3. Review response timelines.
+4. View responder information.
+5. Export authorized summaries.
