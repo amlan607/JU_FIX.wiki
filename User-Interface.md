@@ -18,12 +18,12 @@ The Create Account & Login module allows users to register, verify, authenticate
 
 Allows new users to register for a JU_FIX account using their university ID and personal information.
 
-### UI Preview
+### UI Preview of Create account
 
 <img width="1440" height="900" alt="01-create-account" src="https://github.com/user-attachments/assets/b5eb741b-1cad-4f24-84de-9760b5b6f8aa" />
 
 
-### UI Preview
+### UI Overview board
 
 <img width="1372" height="796" alt="01-oywon-islam-ui-overview-board" src="https://github.com/user-attachments/assets/532088dd-ecb7-4bd0-94a0-dcaf5de72328" />
 
@@ -45,7 +45,7 @@ Allows new users to register for a JU_FIX account using their university ID and 
 
 Confirms a newly registered account through email link or SMS OTP before activation.
 
-### UI Preview
+### UI Preview of account verification
 
 <img width="1440" height="900" alt="02-account-verification" src="https://github.com/user-attachments/assets/69e2a51a-8c79-47de-9284-b16f2f140455" />
 
@@ -68,7 +68,7 @@ Confirms a newly registered account through email link or SMS OTP before activat
 
 Authenticates existing users and routes them to their role-specific dashboard.
 
-### UI Preview
+### UI Preview of login
 
 
 <img width="1440" height="900" alt="03-login" src="https://github.com/user-attachments/assets/362391d9-3113-4083-9ffb-09e195fbdcf8" />
@@ -93,7 +93,7 @@ Authenticates existing users and routes them to their role-specific dashboard.
 
 Allows account holders to securely reset a forgotten password.
 
-### UI Preview
+### UI Preview of password recovery
 
 
 <img width="1440" height="900" alt="04-password-recovery" src="https://github.com/user-attachments/assets/59ce8d80-58ae-47f6-a034-437ef0af1758" />
@@ -124,7 +124,7 @@ The Notification & Reminder module keeps patients, doctors, and administrators i
 
 Displays a centralized, in-app feed of all notifications received by the user.
 
-### UI Preview
+### UI Preview of Notification centre
 
 
 
@@ -148,7 +148,7 @@ Displays a centralized, in-app feed of all notifications received by the user.
 
 Allows users to configure how and when they receive reminders and alerts.
 
-### UI Preview
+### UI Preview of Reminder Preference
 
 
 <img width="1440" height="900" alt="06-reminder-preferences" src="https://github.com/user-attachments/assets/694ac7b4-a1de-467e-ad9e-83e54e812d3a" />
