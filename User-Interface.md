@@ -3,6 +3,169 @@
 This page documents the UI designs developed for the assigned JU_FIX features.
 
 ---
+
+# Feature 1 (Oywon): Create Account & Login
+
+## Overview
+
+The Create Account & Login module allows users to register, verify, authenticate, and recover access to their JU_FIX accounts, with role-based routing to the appropriate dashboard after login.
+
+---
+
+## 1. Create Account
+
+### Description
+
+Allows new users to register for a JU_FIX account using their university ID and personal information.
+
+### UI Preview
+
+> **📷 Insert UI Screenshot Here**
+
+```md
+![Create Account](../images/create-account.png)
+```
+
+### Key Functionalities
+
+1. Register using university ID, full name, email, and/or phone number.
+2. Validate that the university ID is genuine and not already registered.
+3. Enforce password strength requirements.
+4. Select account type (Student, Faculty/Staff); Doctor/Pharmacist registration routed for admin approval.
+5. Submit registration for verification.
+
+---
+
+## 2. Account Verification
+
+### Description
+
+Confirms a newly registered account through email link or SMS OTP before activation.
+
+### UI Preview
+
+> **📷 Insert UI Screenshot Here**
+
+```md
+![Account Verification](../images/account-verification.png)
+```
+
+### Key Functionalities
+
+1. Send verification email link or OTP.
+2. Allow OTP entry and resend option.
+3. Confirm successful verification.
+4. Activate the account upon success.
+5. Redirect to login after verification.
+
+---
+
+## 3. Login
+
+### Description
+
+Authenticates existing users and routes them to their role-specific dashboard.
+
+### UI Preview
+
+> **📷 Insert UI Screenshot Here**
+
+```md
+![Login](../images/login.png)
+```
+
+### Key Functionalities
+
+1. Authenticate via university ID/email and password.
+2. Display error messages for incorrect credentials.
+3. Lock/throttle account after multiple failed attempts.
+4. Issue a secure session token upon success.
+5. Redirect users to their role-based dashboard.
+
+---
+
+## 4. Password Recovery
+
+### Description
+
+Allows account holders to securely reset a forgotten password.
+
+### UI Preview
+
+> **📷 Insert UI Screenshot Here**
+
+```md
+![Password Recovery](../images/password-recovery.png)
+```
+
+### Key Functionalities
+
+1. Request password reset via verified email/phone.
+2. Send secure reset link or OTP.
+3. Validate new password against strength rules.
+4. Confirm password update.
+5. Redirect to login after reset.
+
+---
+
+# Feature 2 (Oywon): Notification & Reminder
+
+## Overview
+
+The Notification & Reminder module keeps patients, doctors, and administrators informed of appointments, medicine schedules, and important account/system activity.
+
+---
+
+## 1. Notification Centre
+
+### Description
+
+Displays a centralized, in-app feed of all notifications received by the user.
+
+### UI Preview
+
+> **📷 Insert UI Screenshot Here**
+
+```md
+![Notification Centre](../images/notification-centre.png)
+```
+
+### Key Functionalities
+
+1. View all notifications in one place.
+2. Mark notifications as read/unread.
+3. Filter notifications by type (appointment, medicine, alert, admin).
+4. View notification history.
+5. Clear or archive notifications.
+
+---
+
+## 2. Reminder Preferences
+
+### Description
+
+Allows users to configure how and when they receive reminders and alerts.
+
+### UI Preview
+
+> **📷 Insert UI Screenshot Here**
+
+```md
+![Reminder Preferences](../images/reminder-preferences.png)
+```
+
+### Key Functionalities
+
+1. Enable/disable appointment reminders.
+2. Enable/disable medicine reminders.
+3. Choose delivery channel (in-app, email, SMS).
+4. Set reminder timing (e.g., 24 hrs / 1 hr prior).
+5. Save and update preferences.
+
+
+
+
+
 # Feedback & Complaint Management and Digital Prescription Management
 **Md Sher Ali**  
 
@@ -479,3 +642,203 @@ Rule: do not expose unnecessary patient clinical details
 
 ![Pharmacy Report](../images/amlan-dutta-rahul/08-pharmacy-report.png)
 
+
+
+# Feature 1 (Ziad): Walk-In Queue / Token System 
+
+## Overview
+
+The Walk-In Queue / Token System enables patients to join consultation queues without prior appointments while providing real-time queue tracking and management for patients, doctors, and administrators.
+
+---
+
+## 1. Walk-In Check-In
+
+### Description
+
+Allows patients to register for a walk-in consultation by selecting a department and joining the active queue.
+
+### UI Preview
+
+<img width="1440" height="900" alt="01-walk-in-check-in" src="https://github.com/user-attachments/assets/11384630-f7f2-4e22-a871-64c7e49aab53" />
+
+### Key Functionalities
+
+1. Select a department or service.
+2. Display current queue availability.
+3. Prevent duplicate active tokens.
+4. Validate patient eligibility.
+5. Generate a queue token.
+
+---
+
+## 2. Patient Token Status
+
+### Description
+
+Displays the patient's current queue status after a token has been issued.
+
+### UI Preview
+
+
+<img width="1440" height="900" alt="02-patient-token-status" src="https://github.com/user-attachments/assets/76f28612-2363-471e-a8b3-de6137ab4e7b" />
+
+### Key Functionalities
+
+1. Display assigned token number.
+2. Show currently serving patient.
+3. Display estimated waiting time.
+4. Track consultation progress.
+5. Allow patients to leave the queue.
+
+---
+
+## 3. Doctor Queue Console
+
+### Description
+
+Provides doctors with controls to manage and operate their consultation queue.
+
+### UI Preview
+
+> **📷 Insert UI Screenshot Here**
+
+```md
+![Doctor Queue Console](../images/doctor-queue-console.png)
+```
+
+### Key Functionalities
+
+1. View all waiting patients.
+2. Call the next patient.
+3. Start and complete consultations.
+4. Mark patients as no-show.
+5. Pause or resume the queue.
+
+---
+
+## 4. Admin Queue Monitor
+
+### Description
+
+Allows administrators to monitor all active queues and manage queue operations.
+
+### UI Preview
+
+> **📷 Insert UI Screenshot Here**
+
+```md
+![Admin Queue Monitor](../images/admin-queue-monitor.png)
+```
+
+### Key Functionalities
+
+1. Monitor department queues.
+2. View queue statistics.
+3. Pause or resume queues.
+4. Reassign queue operations.
+5. Record administrative interventions.
+
+---
+
+# Feature 2: Electronic Health Records (EHR)
+
+## Overview
+
+The Electronic Health Records module provides secure management of patient medical records with role-based access for patients, doctors, and administrators.
+
+---
+
+## 1. Patient EHR Timeline
+
+### Description
+
+Allows patients to securely access and review their personal medical history.
+
+### UI Preview
+
+> **📷 Insert UI Screenshot Here**
+
+```md
+![Patient EHR Timeline](../images/patient-ehr-timeline.png)
+```
+
+### Key Functionalities
+
+1. View medical history chronologically.
+2. Filter records by date or visit type.
+3. Access prescriptions.
+4. Download permitted medical records.
+5. View consultation summaries.
+
+---
+
+## 2. Doctor EHR Detail
+
+### Description
+
+Provides doctors with comprehensive patient medical records during consultation.
+
+### UI Preview
+
+> **📷 Insert UI Screenshot Here**
+
+```md
+![Doctor EHR Detail](../images/doctor-ehr-detail.png)
+```
+
+### Key Functionalities
+
+1. Review patient summary.
+2. View allergies and medications.
+3. Access previous consultations.
+4. Review laboratory reports.
+5. View version history.
+
+---
+
+## 3. Add Clinical Record
+
+### Description
+
+Allows doctors to create and update patient consultation records.
+
+### UI Preview
+
+> **📷 Insert UI Screenshot Here**
+
+```md
+![Add Clinical Record](../images/add-clinical-record.png)
+```
+
+### Key Functionalities
+
+1. Record symptoms and diagnosis.
+2. Document treatment plans.
+3. Upload supporting medical reports.
+4. Save consultation drafts.
+5. Finalize patient records.
+
+---
+
+## 4. EHR Version & Access History
+
+### Description
+
+Maintains a complete audit trail of medical record revisions and access history.
+
+### UI Preview
+
+> **📷 Insert UI Screenshot Here**
+
+```md
+![EHR Version & Access History](../images/ehr-version-history.png)
+```
+
+### Key Functionalities
+
+1. View previous record versions.
+2. Compare historical revisions.
+3. Review access logs.
+4. Export audit metadata.
+5. Maintain record accountability.
