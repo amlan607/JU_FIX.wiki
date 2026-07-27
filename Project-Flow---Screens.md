@@ -62,9 +62,16 @@ flowchart TD
 
 
 
-# 
+## 4. Project Flow Screens and Flow — Admin Role
 
-The following flow diagram represents the workflow of the **Admin Dashboard & Reporting** module in the JU_FIX Medical Center Automation System. It illustrates how an administrator securely accesses the dashboard, manages user accounts, monitors system activities, generates reports, and reviews audit logs. Validation and authorization checks are included to ensure secure system operation.
+*Contributed by: Amlan Dutta (Roll 360)*
+
+This section describes the primary screens available to an **Admin** user of the JU Medical
+Center Automation System and the events that move them between screens. The Admin role is
+responsible for managing system users, monitoring system activities, generating reports, and
+reviewing audit logs.
+
+### 4.1 Flow Diagram
 
 ```mermaid
 flowchart TD
@@ -93,3 +100,33 @@ flowchart TD
 
     J --> K([End])
 ```
+
+### 4.2 Screen Descriptions and Triggers
+
+| # | Screen | Purpose | Entry Trigger |
+|---|--------|---------|----------------|
+| 1 | Admin Login | Authenticate an administrator before granting access to administrative functions | App launch / Admin login access |
+| 2 | Login Error | Display an authentication error when invalid credentials are entered | Failed authentication |
+| 3 | Admin Dashboard | Central hub with quick access to user management, system monitoring, reports, and audit logs | Successful authentication |
+| 4 | User Management | Create, update, deactivate, or delete student and doctor user accounts | "User Management" click from dashboard |
+| 5 | User Action Processing | Perform the selected user account operation and apply the requested changes | Create / Update / Deactivate / Delete action |
+| 6 | System Dashboard | Monitor students, doctors, appointments, pending requests, and recent system activities | "System Dashboard" click from dashboard |
+| 7 | System Data Display | Display the selected system information and activity data for administrative monitoring | Data category selected |
+| 8 | Reports | Generate administrative reports based on a selected report type and date range | "Reports" click from dashboard |
+| 9 | Report Filter Selection | Select the report type and date range required for report generation | Reports screen opened |
+| 10 | Report Validation | Validate the selected report type and date range before generating the report | Report criteria submitted |
+| 11 | Generated Report | Generate the requested report after successful validation | Valid report criteria |
+| 12 | Report Delivery | View the generated report or export it as a PDF or Excel file | Report generation completed |
+| 13 | Audit Logs | Review system activity records for monitoring and accountability | "Audit Logs" click from dashboard |
+| 14 | Audit Log Results | View, filter, search, and download recorded system activity logs | Audit log action selected |
+| 15 | Logout | End the administrator session and securely exit the admin module | "Logout" click from dashboard |
+
+### 4.3 Notes
+
+- All administrative functions are accessible from the **Admin Dashboard**, which acts as the central hub for user management, system monitoring, reporting, and audit log review.
+- Authentication is required before an administrator can access the dashboard and its protected functions.
+- Invalid login credentials result in a login error and return the administrator to the login screen.
+- Report generation requires valid report criteria, including a report type and date range.
+- The system supports viewing and exporting generated reports in **PDF** and **Excel** formats.
+- Audit logs provide filtering, searching, viewing, and downloading capabilities to support system monitoring and accountability.
+- Every transition is triggered by either an explicit administrator action (button/menu click) or a system event (authentication result, validation result, or report generation completion).
