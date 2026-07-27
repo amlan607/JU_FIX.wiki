@@ -298,12 +298,6 @@ Final page-layout designs for the assigned JU_FIX features.
 - Horizontal day strip
 - Stacked shift cards
 
-### API Endpoints
-```http
-GET /api/doctor/roster
-POST /api/doctor/leave-requests
-POST /api/doctor/shift-change-requests
-
 ---
 
 ## 8. Admin Roster Builder
