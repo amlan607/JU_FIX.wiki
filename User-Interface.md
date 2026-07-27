@@ -20,7 +20,7 @@ Allows new users to register for a JU_FIX account using their university ID and 
 
 ### UI Preview
 
-> **📷 Insert UI Screenshot Here**
+<img width="1372" height="796" alt="01-oywon-islam-ui-overview-board" src="https://github.com/user-attachments/assets/532088dd-ecb7-4bd0-94a0-dcaf5de72328" />
 
 ```md
 ![Create Account](images/01-create-account.png
