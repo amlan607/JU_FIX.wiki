@@ -771,3 +771,153 @@ Dispensing and stock deduction use one transaction; no complete EHR access.
 - [ ] Loading, empty, error, success, disabled, and permission-denied states are implemented.
 - [ ] Screenshots and implementation notes are added to the Wiki.
 - [ ] Code follows Prettier, ESLint, JSDoc/TSDoc, DRY, KISS, and single-responsibility rules.
+
+
+# Mir Mohaiminul Islam — Complete Product UI Design
+
+**Class roll:** 350
+**Assigned features:** Appointment Booking & Scheduling · Doctor Duty Roster & Availability
+
+Final page-layout designs for the assigned JU_FIX features.
+
+## Shared UI Standard
+
+**Architecture:** Monolithic MVC · React frontend · Node.js/Express backend · REST JSON APIs · one relational DB · JWT auth · backend-enforced RBAC · Routes → Controllers → Services/Models → DB.
+
+**Colours:** Primary teal `#0F766E` (hover `#115E59`) · JU blue `#1E3A8A` · Background `#F8FAFC` · Surface `#FFFFFF` · Text `#0F172A` / `#475569` · Border `#CBD5E1` · Success `#15803D` · Warning `#B45309` · Error `#B91C1C` · Info `#1D4ED8`
+
+**Typography (Roboto):** Page title 32px/700 · Section 24px/700 · Card title 18px/600 · Body 16px/400 · Label 14px/600 · Supporting 14px/400 · Button 15–16px/600 · Table header 13–14px/600 · Chip 12–13px/600
+
+**Layout baseline:** Desktop canvas 1440×900 · Sidebar 240px · Top nav 64px · Page padding 32px · Inputs/buttons 44–48px high, 8px radius · Cards 12px radius, 24px padding · Spacing in multiples of 8px · Mobile touch targets ≥44×44px
+
+**Shared interaction rules:** Every input labeled, required fields marked with inline validation, status shown via text+icon+colour, destructive actions confirmed, every screen covers loading/empty/error/disabled/success/permission-denied states, mobile is single-column, wide tables collapse to cards, sensitive medical data excluded from notifications/logs/public pages.
+
+## Complete Member Overview
+
+![Mir Mohaiminul Islam complete UI overview](../images/02-mir-mohaiminul-islam-ui-overview-board.png)
+*Figure: Complete UI page-layout board for Mir Mohaiminul Islam.*
+
+---
+
+## 1. Appointment Search
+`/appointments/book` · **Student/Patient** · Select department, date, visit type, and reason.
+
+![Appointment Search](../images/mir-mohaiminul-islam/01-appointment-search.png)
+
+- **Components:** 4-step progress · department/service · date · visit type · reason · eligibility notice
+- **Buttons:** Continue (secondary) · Cancel (primary)
+- **States:** missing/invalid values, no department, incomplete profile, loading/error
+- **Mobile:** stacked controls, full-width Continue
+- **API:** `GET /api/departments`, `GET /api/doctors?departmentId=&date=`
+- **Rule:** only authenticated, eligible patients may book
+
+---
+
+## 2. Doctor and Slot Selection
+`/appointments/book/select-slot` · **Student/Patient** · Choose a doctor and an available slot.
+
+![Doctor and Slot Selection](../images/mir-mohaiminul-islam/02-doctor-and-slot-selection.png)
+
+- **Components:** doctor filters/cards · date strip · available/disabled slot chips · selected summary
+- **Buttons:** Select Doctor, Change Date, Continue (secondary) · Back (primary)
+- **States:** no doctor, no slot, slot changed, doctor off duty, loading/error
+- **Mobile:** doctor cards first, date chips scroll horizontally
+- **API:** `GET /api/doctors/:id/availability?date=`, `GET /api/appointment-slots?doctorId=&date=`
+- **Rule:** availability comes from the published roster + current appointments
+
+---
+
+## 3. Review and Confirm
+`/appointments/book/review` · **Student/Patient** · Review details and create the booking.
+
+![Review and Confirm](../images/mir-mohaiminul-islam/03-review-and-confirm.png)
+
+- **Components:** patient summary · doctor/date/time/chamber · reason · reminder · policy note
+- **Buttons:** Back and Edit (secondary) · Confirm Appointment (primary)
+- **States:** slot conflict at confirmation, session expired, duplicate submit, saving/failure/success
+- **Mobile:** one summary card, sticky Confirm button
+- **API:** `POST /api/appointments`
+- **Rule:** recheck availability in one transaction/constraint before saving
+
+---
+
+## 4. Appointment Success
+`/appointments/:id/success` · **Student/Patient** · Confirm booking and show next actions.
+
+![Appointment Success](../images/mir-mohaiminul-islam/04-appointment-success.png)
+
+- **Components:** success state · appointment ID/summary · reminder state · calendar action
+- **Buttons:** View Appointment, Add to Calendar (secondary) · Return to Dashboard (primary)
+- **States:** loaded, notification pending/failed, calendar failure
+- **Mobile:** full-width buttons ordered by importance
+- **API:** `GET /api/appointments/:id`
+- **Rule:** only owner, assigned doctor, and authorized staff can retrieve it
+
+---
+
+## 5. My Appointments
+`/appointments` · **Student/Patient** · View, reschedule, or cancel appointments; review history.
+
+![My Appointments](../images/mir-mohaiminul-islam/05-my-appointments.png)
+
+- **Components:** status tabs · search/date filter · cards/table · status chip · pagination
+- **Buttons:** Book Appointment, View, Reschedule (secondary) · Cancel (primary)
+- **States:** empty, cancellation blocked, no reschedule slots, loading/error, status changed
+- **Mobile:** rows become cards, actions in a bottom sheet
+- **API:** `GET /api/appointments`, `PATCH /api/appointments/:id/reschedule`, `DELETE /api/appointments/:id`
+- **Rule:** backend ownership + timing policy decide allowed changes
+
+---
+
+## 6. Patient Doctor Roster
+`/doctors/roster` · **Student/Patient** · View published schedules and doctor availability.
+
+![Patient Doctor Roster](../images/mir-mohaiminul-islam/06-patient-doctor-roster.png)
+
+- **Components:** filters · doctor cards/table · Available/In Session/Off Duty/On Leave labels · published shift
+- **Buttons:** View Slots, Book Appointment (secondary) · Clear Filters (primary)
+- **States:** no roster, on leave, roster updated, no result, loading/error
+- **Mobile:** one-column cards, filter drawer
+- **API:** `GET /api/rosters/published?departmentId=&date=`
+- **Rule:** patients see the published roster only
+
+---
+
+## 7. Doctor Weekly Schedule
+`/doctor/schedule` · **Doctor** · Review assigned duty and request leave or shift change.
+
+![Doctor Weekly Schedule](../images/mir-mohaiminul-islam/07-doctor-weekly-schedule.png)
+
+- **Components:** weekly calendar · today marker · shift cards · upcoming shifts · request history
+- **Buttons:** Request Leave, Request Shift Change (secondary) · View Shift (primary)
+- **States:** no shift, pending/approved/rejected request, conflict, schedule changed, loading/error
+- **Mobile:** day strip, stacked shift cards
+- **API:** `GET /api/doctor/roster`, `POST /api/doctor/leave-requests`, `POST /api/doctor/shift-change-requests`
+- **Rule:** doctors request changes; only authorized admins publish
+
+---
+
+## 8. Admin Roster Builder
+`/admin/rosters` · **Administrator** · Create, validate, save, and publish doctor rosters.
+
+![Admin Roster Builder](../images/mir-mohaiminul-islam/08-admin-roster-builder.png)
+
+- **Components:** week/department controls · calendar · shift editor · draft/published state · conflict panel · leave/shift review · change summary
+- **Buttons:** Create Shift, Save Draft, Publish Roster (secondary) · Approve/Reject Request (danger)
+- **States:** overlap, approved leave, existing appointment impact, concurrent edit, save/publish failure/success
+- **Mobile:** day list, full-screen shift editor
+- **API:** `GET/POST /api/admin/rosters`, `PUT /api/admin/rosters/:id`, `POST /api/admin/rosters/:id/publish`, `PATCH /api/admin/roster-requests/:id`
+- **Rule:** admin actions require RBAC and audit logging
+
+---
+
+## Member Completion Checklist
+
+- [ ] Every screen matches the shared colour/typography system
+- [ ] All buttons use documented labels and sizes
+- [ ] Desktop, tablet, and mobile behaviour implemented
+- [ ] Backend RBAC and ownership checks tested
+- [ ] Loading, empty, error, success, disabled, permission-denied states implemented
+- [ ] Screenshots and implementation notes added to the Wiki
+- [ ] Code follows Prettier, ESLint, JSDoc/TSDoc, DRY, KISS, single-responsibility rules
+<img width="1372" height="1121" alt="02-mir-mohaiminul-islam-ui-overview-board" src="https://github.com/user-attachments/assets/9ade3bf1-0397-4169-9c41-8ab1138fb4af" />
