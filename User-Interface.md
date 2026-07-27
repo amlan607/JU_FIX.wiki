@@ -521,7 +521,7 @@ Mobile: two-column then one-column KPI cards; complex charts become accessible c
 API: `GET /api/admin/dashboard?from=&to=`  
 Rule: display only necessary aggregated data and avoid patient-level clinical content
 
-![Admin Dashboard](../images/amlan-dutta-rahul/01-admin-dashboard.png)
+<img width="1440" height="900" alt="01-admin-dashboard" src="images/amlan-dutta-rahul/01-admin-dashboard.png" />
 
 ---
 
@@ -538,7 +538,7 @@ Mobile: one-column filters with a separate report preview
 API: `POST /api/admin/reports` · `GET /api/admin/reports/:id` · `GET /api/admin/reports/:id/download?format=`  
 Rule: backend validates filters and data scope
 
-![Report Builder](../images/amlan-dutta-rahul/02-report-builder.png)
+<img width="1440" height="900" alt="02-report-builder" src="images/amlan-dutta-rahul/02-report-builder.png" />
 
 ---
 
@@ -555,7 +555,7 @@ Mobile: summary cards first; table rows become cards
 API: `GET /api/admin/reports/:id` · `POST /api/admin/reports/:id/regenerate`  
 Rule: minimize identifiable clinical data in operational reports
 
-![Report Detail](../images/amlan-dutta-rahul/03-report-detail.png)
+<img width="1440" height="900" alt="03-report-detail" src="images/amlan-dutta-rahul/03-report-detail.png" />
 
 ---
 
@@ -572,7 +572,7 @@ Mobile: two-column KPI cards; medicine rows become cards
 API: `GET /api/medicines` · `GET /api/inventory/summary`  
 Rule: expired medicines remain blocked regardless of the UI
 
-![Inventory Dashboard and List](../images/amlan-dutta-rahul/04-inventory-dashboard-and-list.png)
+<img width="1440" height="900" alt="04-inventory-dashboard-and-list" src="images/amlan-dutta-rahul/04-inventory-dashboard-and-list.png" />
 
 ---
 
@@ -589,7 +589,7 @@ Mobile: one-column full-screen form with sticky Save button
 API: `POST /api/medicines` · `PUT /api/medicines/:id`  
 Rule: backend validates all fields and audits changes
 
-![Add or Edit Medicine](../images/amlan-dutta-rahul/05-add-or-edit-medicine.png)
+<img width="1440" height="900" alt="05-add-or-edit-medicine" src="images/amlan-dutta-rahul/05-add-or-edit-medicine.png" />
 
 ---
 
@@ -606,7 +606,7 @@ Mobile: transaction history cards with a full-screen adjustment sheet
 API: `GET /api/medicines/:id/transactions` · `POST /api/medicines/:id/adjustments`  
 Rule: every adjustment requires identity, reason, timestamp, and an audit record
 
-![Stock Adjustment and History](../images/amlan-dutta-rahul/06-stock-adjustment-and-history.png)
+<img width="1440" height="900" alt="06-stock-adjustment-and-history" src="images/amlan-dutta-rahul/06-stock-adjustment-and-history.png" />
 
 ---
 
@@ -623,7 +623,7 @@ Mobile: urgency-sorted alert cards
 API: `GET /api/inventory/alerts` · `PATCH /api/inventory/alerts/:id/review`  
 Rule: reviewing an alert never makes expired stock dispensable
 
-![Low-Stock and Expiry Alerts](../images/amlan-dutta-rahul/07-low-stock-and-expiry-alerts.png)
+<img width="1440" height="900" alt="07-low-stock-and-expiry-alerts" src="images/amlan-dutta-rahul/07-low-stock-and-expiry-alerts.png" />
 
 ---
 
@@ -640,7 +640,7 @@ Mobile: stacked filters with the report preview below
 API: `POST /api/pharmacy/reports` · `GET /api/pharmacy/reports/:id`  
 Rule: do not expose unnecessary patient clinical details
 
-![Pharmacy Report](../images/amlan-dutta-rahul/08-pharmacy-report.png)
+<img width="1440" height="900" alt="08-pharmacy-report" src="images/amlan-dutta-rahul/08-pharmacy-report.png" />
 
 
 
