@@ -194,6 +194,7 @@ Final page-layout designs for the assigned JU_FIX features.
 
 <img width="1440" height="900" alt="01-appointment-search" src="https://github.com/user-attachments/assets/8917e295-734e-47b2-8b40-5c209dff2674" />
 
+
 - **Components:** 4-step progress · department/service · date · visit type · reason · eligibility notice
 - **Buttons:** Continue (secondary) · Cancel (primary)
 - **States:** missing/invalid values, no department, incomplete profile, loading/error
@@ -207,6 +208,8 @@ Final page-layout designs for the assigned JU_FIX features.
 `/appointments/book/select-slot` · **Student/Patient** · Choose a doctor and an available slot.
 
 <img width="1440" height="900" alt="02-doctor-and-slot-selection" src="https://github.com/user-attachments/assets/dbcfc166-9471-4fb0-8936-11c6055f2b17" />
+
+
 - **Components:** doctor filters/cards · date strip · available/disabled slot chips · selected summary
 - **Buttons:** Select Doctor, Change Date, Continue (secondary) · Back (primary)
 - **States:** no doctor, no slot, slot changed, doctor off duty, loading/error
@@ -220,6 +223,8 @@ Final page-layout designs for the assigned JU_FIX features.
 `/appointments/book/review` · **Student/Patient** · Review details and create the booking.
 
 <img width="1440" height="900" alt="03-review-and-confirm" src="https://github.com/user-attachments/assets/9633fc30-dc22-467c-aa05-19553fe8ad3c" />
+
+
 - **Components:** patient summary · doctor/date/time/chamber · reason · reminder · policy note
 - **Buttons:** Back and Edit (secondary) · Confirm Appointment (primary)
 - **States:** slot conflict at confirmation, session expired, duplicate submit, saving/failure/success
@@ -232,6 +237,7 @@ Final page-layout designs for the assigned JU_FIX features.
 ## 4. Appointment Success
 `/appointments/:id/success` · **Student/Patient** · Confirm booking and show next actions.
 <img width="1440" height="900" alt="04-appointment-success" src="https://github.com/user-attachments/assets/253a726e-fcc2-416d-bac6-17720404d7f9" />
+
 
 - **Components:** success state · appointment ID/summary · reminder state · calendar action
 - **Buttons:** View Appointment, Add to Calendar (secondary) · Return to Dashboard (primary)
@@ -246,6 +252,7 @@ Final page-layout designs for the assigned JU_FIX features.
 `/appointments` · **Student/Patient** · View, reschedule, or cancel appointments; review history.
 
 <img width="1440" height="900" alt="05-my-appointments" src="https://github.com/user-attachments/assets/34607559-149d-44db-9b62-cae9164cc858" />
+
 - **Components:** status tabs · search/date filter · cards/table · status chip · pagination
 - **Buttons:** Book Appointment, View, Reschedule (secondary) · Cancel (primary)
 - **States:** empty, cancellation blocked, no reschedule slots, loading/error, status changed
@@ -259,6 +266,8 @@ Final page-layout designs for the assigned JU_FIX features.
 `/doctors/roster` · **Student/Patient** · View published schedules and doctor availability.
 
 <img width="1440" height="900" alt="06-patient-doctor-roster" src="https://github.com/user-attachments/assets/91e0620d-db28-45b2-bdc8-46953100fd88" />
+
+
 - **Components:** filters · doctor cards/table · Available/In Session/Off Duty/On Leave labels · published shift
 - **Buttons:** View Slots, Book Appointment (secondary) · Clear Filters (primary)
 - **States:** no roster, on leave, roster updated, no result, loading/error
@@ -272,6 +281,8 @@ Final page-layout designs for the assigned JU_FIX features.
 `/doctor/schedule` · **Doctor** · Review assigned duty and request leave or shift change.
 
 <img width="1440" height="900" alt="07-doctor-weekly-schedule" src="https://github.com/user-attachments/assets/42ab3e03-cd26-413e-8a2f-8af29fd43d50" />
+
+
 ### Components
 - Weekly calendar
 - Today marker
@@ -304,6 +315,7 @@ Final page-layout designs for the assigned JU_FIX features.
 `/admin/rosters` · **Administrator** · Create, validate, save, and publish doctor rosters.
 
 <img width="1440" height="900" alt="08-admin-roster-builder" src="https://github.com/user-attachments/assets/7e00d948-d901-4b0a-bb2f-3af5e1b84dab" />
+
 
 - **Components:** week/department controls · calendar · shift editor · draft/published state · conflict panel · leave/shift review · change summary
 - **Buttons:** Create Shift, Save Draft, Publish Roster (secondary) · Approve/Reject Request (danger)
