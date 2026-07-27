@@ -733,7 +733,7 @@ Allows administrators to monitor all active queues and manage queue operations.
 
 ---
 
-# Feature 2: Electronic Health Records (EHR)
+# Feature 2 (Ziad): Electronic Health Records (EHR)
 
 ## Overview
 
