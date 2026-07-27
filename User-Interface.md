@@ -1,776 +1,163 @@
-# Md Sher Ali — Complete Product UI Design
+# Feedback & Complaint Management and Digital Prescription Management
+**Md Sher Ali**  
 
- 
-**Assigned feature 1:** Feedback and Complaint Management  
-**Assigned feature 2:** Digital Prescription Management
 
-This page presents the final page-layout designs and detailed visual specifications for the assigned JU_FIX features.
+Final page-layout designs for the assigned JU_FIX features.
 
-## Shared Product UI Standard
+## Shared UI Standard
 
-All screens use the same JU_FIX visual and engineering rules.
+**Architecture:** Monolithic MVC · React frontend · Node.js/Express backend · REST JSON APIs · one relational DB · JWT auth · backend-enforced RBAC · Routes → Controllers → Services/Models → DB.
 
-### Architecture
+**Colours:** Primary teal `#0F766E` (hover `#115E59`) · JU blue `#1E3A8A` · Background `#F8FAFC` · Surface `#FFFFFF` · Text `#0F172A` / `#475569` · Border `#CBD5E1` · Success `#15803D` · Warning `#B45309` · Error `#B91C1C` · Info `#1D4ED8`
 
-- Monolithic MVC application
-- React.js frontend
-- Node.js and Express.js backend
-- RESTful JSON APIs
-- One relational database
-- JWT authentication
-- Backend-enforced Role-Based Access Control
-- Routes → Controllers → Services/Models → Database
-- Markdown and MkDocs documentation
+**Typography (Roboto):** Page title 32px/700 · Section 24px/700 · Card title 18px/600 · Body 16px/400 · Label 14px/600 · Supporting 14px/400 · Button 15–16px/600 · Table header 13–14px/600 · Chip 12–13px/600
 
-### Colour Palette
+**Layout baseline:** Desktop canvas 1440×900 · Sidebar 240px · Top nav 64px · Page padding 32px · Inputs/buttons 44–48px high, 8px radius · Cards 12px radius, 24px padding · Spacing in multiples of 8px · Mobile touch targets ≥44×44px
 
-| Purpose | Value |
-|---|---|
-| Primary teal | `#0F766E` |
-| Primary hover | `#115E59` |
-| Deep JU blue | `#1E3A8A` |
-| Page background | `#F8FAFC` |
-| Surface/card | `#FFFFFF` |
-| Main text | `#0F172A` |
-| Secondary text | `#475569` |
-| Border | `#CBD5E1` |
-| Success | `#15803D` |
-| Warning | `#B45309` |
-| Error | `#B91C1C` |
-| Information | `#1D4ED8` |
-
-### Typography
-
-Use **Roboto** consistently.
-
-| Text | Specification |
-|---|---|
-| Page title | `32 px / 700` |
-| Section title | `24 px / 700` |
-| Card title | `18 px / 600` |
-| Body | `16 px / 400` |
-| Field label | `14 px / 600` |
-| Supporting text | `14 px / 400` |
-| Button label | `15–16 px / 600` |
-| Table header | `13–14 px / 600` |
-| Status chip | `12–13 px / 600` |
-
-### Shared Interaction Rules
-
-- Every input has a visible label.
-- Required fields use an asterisk and inline validation.
-- Status uses text, icon, and colour.
-- Destructive actions require confirmation.
-- Every screen includes loading, empty, error, disabled, success, and permission-denied states.
-- Mobile screens use one column.
-- Wide tables become labelled cards or controlled horizontal scrolling.
-- Touch targets are at least `44 × 44 px`.
-- Sensitive medical data is excluded from ordinary notifications, logs, and public pages.
-
+**Shared interaction rules:** Every input labeled, required fields marked with inline validation, status shown via text+icon+colour, destructive actions confirmed, every screen covers loading/empty/error/disabled/success/permission-denied states, mobile is single-column, wide tables collapse to cards, sensitive medical data excluded from notifications/logs/public pages.
 
 ## Complete Member Overview
 
-![Md Sher Ali complete UI overview](../images/06-md-sher-ali-ui-overview-board.png)
+![Md Sher Ali complete UI overview](images/06-md-sher-ali-ui-overview-board.png)
 
-*Figure: Complete UI page-layout board for Md Sher Ali.*
+---
 
 ## 1. Submit Feedback or Complaint
+`/feedback/new` · **Student/Patient** · Submit structured feedback or a complaint.
 
-**Route:** `/feedback/new`  
-**Primary roles:** Student/Patient  
-**Purpose:** Submit structured feedback or complaint.
+![Submit Feedback or Complaint](images/md-sher-ali/01-submit-feedback-or-complaint.png)
 
-![Submit Feedback or Complaint](../images/md-sher-ali/01-submit-feedback-or-complaint.png)
-
-*Figure 1: Final desktop layout for Submit Feedback or Complaint.*
-
-### Exact Layout and Typography
-
-| UI element | Exact specification |
-|---|---|
-| Desktop canvas | `1440 × 900 px` |
-| Sidebar | `240 px` wide |
-| Top navigation | `64 px` high |
-| Page padding | `32 px` from the content edge |
-| Page title | `32 px / 700` |
-| Purpose/supporting text | `14 px / 400` |
-| Card title | `18 px / 600` |
-| Field label | `14 px / 600` |
-| Body/input text | `16 px / 400` |
-| Supporting/error text | `12–14 px / 400–600` |
-| Input/select | `48 px` high, `8 px` radius |
-| Text area | `96–120 px` high |
-| Primary button | `48 px` high, `8 px` radius |
-| Secondary button | `44 px` high, `8 px` radius |
-| Status chip | `28–32 px` high |
-| Table row | Minimum `52 px` |
-| Card | `12 px` radius and `24 px` padding |
-| Spacing | Multiples of `8 px` |
-| Mobile touch target | Minimum `44 × 44 px` |
-
-### Components
-
-- Type
-- Category
-- Subject
-- Description
-- Optional rating/attachment
-- Privacy option if policy permits
-- Moderation note
-
-### Button Wording and Styling
-
-| Button label | Type | Height | Font | Visual treatment |
-|---|---|---:|---|---|
-| ****Save Draft**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Submit**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Cancel**** | Primary | 48 px | `15–16 px / 600` | Primary teal `#0F766E` |
-
-### Required States
-
-- Missing/invalid
-- Length validation
-- Unsupported attachment
-- Draft/success/failure
-
-### Mobile Behaviour
-
-One-column form and sticky Submit.
-
-### Suggested API Interaction
-
-```text
-POST /api/feedback
-```
-
-### Security and Business Rules
-
-Associate authenticated owner; validate content and attachments.
+- **Components:** type · category · subject · description · rating · attachment · privacy option
+- **Buttons:** Save Draft, Submit (secondary) · Cancel (primary)
+- **States:** invalid input, unsupported attachment, draft saved, submission success/failure
+- **Mobile:** stacked form, sticky Submit button
+- **API:** `POST /api/feedback`
+- **Rule:** authenticated owner required; content and attachments validated
 
 ---
 
 ## 2. My Feedback and Complaints
+`/feedback` · **Student/Patient** · Track submitted feedback, complaints, and responses.
 
-**Route:** `/feedback`  
-**Primary roles:** Student/Patient  
-**Purpose:** Track submissions and responses.
+![My Feedback and Complaints](images/md-sher-ali/02-my-feedback-and-complaints.png)
 
-![My Feedback and Complaints](../images/md-sher-ali/02-my-feedback-and-complaints.png)
-
-*Figure 2: Final desktop layout for My Feedback and Complaints.*
-
-### Exact Layout and Typography
-
-| UI element | Exact specification |
-|---|---|
-| Desktop canvas | `1440 × 900 px` |
-| Sidebar | `240 px` wide |
-| Top navigation | `64 px` high |
-| Page padding | `32 px` from the content edge |
-| Page title | `32 px / 700` |
-| Purpose/supporting text | `14 px / 400` |
-| Card title | `18 px / 600` |
-| Field label | `14 px / 600` |
-| Body/input text | `16 px / 400` |
-| Supporting/error text | `12–14 px / 400–600` |
-| Input/select | `48 px` high, `8 px` radius |
-| Text area | `96–120 px` high |
-| Primary button | `48 px` high, `8 px` radius |
-| Secondary button | `44 px` high, `8 px` radius |
-| Status chip | `28–32 px` high |
-| Table row | Minimum `52 px` |
-| Card | `12 px` radius and `24 px` padding |
-| Spacing | Multiples of `8 px` |
-| Mobile touch target | Minimum `44 × 44 px` |
-
-### Components
-
-- Status tabs
-- Reference
-- Category/date/status
-- Latest response
-- Search/filter
-
-### Button Wording and Styling
-
-| Button label | Type | Height | Font | Visual treatment |
-|---|---|---:|---|---|
-| ****New Submission**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****View Detail**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Add Reply if permitted**** | Primary | 48 px | `15–16 px / 600` | Primary teal `#0F766E` |
-
-### Required States
-
-- Empty
-- Under review
-- Resolved/closed
-- Loading/error
-- Updated
-
-### Mobile Behaviour
-
-Rows become cards.
-
-### Suggested API Interaction
-
-```text
-GET /api/feedback/me
-```
-
-### Security and Business Rules
-
-Owner-only list.
+- **Components:** status tabs · search/filter · reference · category/date/status · latest response
+- **Buttons:** New Submission, View Detail (secondary) · Add Reply (primary)
+- **States:** empty, under review, resolved, closed, loading/error
+- **Mobile:** rows become cards
+- **API:** `GET /api/feedback/me`
+- **Rule:** owner-only list
 
 ---
 
 ## 3. Feedback / Complaint Detail
+`/feedback/:id` · **Owner/Authorized Administrator** · View content, replies, attachment, and status history.
 
-**Route:** `/feedback/:id`  
-**Primary roles:** Owner; authorized administrator  
-**Purpose:** Show content, replies, attachments, and status history.
+![Feedback Complaint Detail](images/md-sher-ali/03-feedback-complaint-detail.png)
 
-![Feedback / Complaint Detail](../images/md-sher-ali/03-feedback-complaint-detail.png)
-
-*Figure 3: Final desktop layout for Feedback / Complaint Detail.*
-
-### Exact Layout and Typography
-
-| UI element | Exact specification |
-|---|---|
-| Desktop canvas | `1440 × 900 px` |
-| Sidebar | `240 px` wide |
-| Top navigation | `64 px` high |
-| Page padding | `32 px` from the content edge |
-| Page title | `32 px / 700` |
-| Purpose/supporting text | `14 px / 400` |
-| Card title | `18 px / 600` |
-| Field label | `14 px / 600` |
-| Body/input text | `16 px / 400` |
-| Supporting/error text | `12–14 px / 400–600` |
-| Input/select | `48 px` high, `8 px` radius |
-| Text area | `96–120 px` high |
-| Primary button | `48 px` high, `8 px` radius |
-| Secondary button | `44 px` high, `8 px` radius |
-| Status chip | `28–32 px` high |
-| Table row | Minimum `52 px` |
-| Card | `12 px` radius and `24 px` padding |
-| Spacing | Multiples of `8 px` |
-| Mobile touch target | Minimum `44 × 44 px` |
-
-### Components
-
-- Reference/status
-- Original content
-- Safe attachment
-- Conversation
-- Timeline
-- Assigned office if policy allows
-
-### Button Wording and Styling
-
-| Button label | Type | Height | Font | Visual treatment |
-|---|---|---:|---|---|
-| ****Add Reply**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Download Attachment**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Close Conversation if permitted**** | Danger | 48 px | `15–16 px / 600` | Error red `#B91C1C` |
-
-### Required States
-
-- Restricted/removed
-- Reply failure
-- Closed
-- Attachment unavailable
-- Loading/error
-
-### Mobile Behaviour
-
-Stack messages vertically.
-
-### Suggested API Interaction
-
-```text
-GET /api/feedback/:id
-POST /api/feedback/:id/replies
-```
-
-### Security and Business Rules
-
-Owner/admin authorization and safe attachment delivery required.
+- **Components:** reference/status · original content · attachment · conversation · timeline · assigned office
+- **Buttons:** Add Reply, Download Attachment (secondary) · Close Conversation (danger)
+- **States:** restricted content, reply failure, closed, attachment unavailable, loading/error
+- **Mobile:** messages and timeline stack vertically
+- **API:** `GET /api/feedback/:id`, `POST /api/feedback/:id/replies`
+- **Rule:** owner/admin authorization and safe attachment delivery required
 
 ---
 
 ## 4. Admin Feedback Management
+`/admin/feedback` · **Administrator** · Search, assign, respond, moderate, and close submissions.
 
-**Route:** `/admin/feedback`  
-**Primary roles:** Administrator  
-**Purpose:** Search, assign, respond, moderate, and close items.
+![Admin Feedback Management](images/md-sher-ali/04-admin-feedback-management.png)
 
-![Admin Feedback Management](../images/md-sher-ali/04-admin-feedback-management.png)
-
-*Figure 4: Final desktop layout for Admin Feedback Management.*
-
-### Exact Layout and Typography
-
-| UI element | Exact specification |
-|---|---|
-| Desktop canvas | `1440 × 900 px` |
-| Sidebar | `240 px` wide |
-| Top navigation | `64 px` high |
-| Page padding | `32 px` from the content edge |
-| Page title | `32 px / 700` |
-| Purpose/supporting text | `14 px / 400` |
-| Card title | `18 px / 600` |
-| Field label | `14 px / 600` |
-| Body/input text | `16 px / 400` |
-| Supporting/error text | `12–14 px / 400–600` |
-| Input/select | `48 px` high, `8 px` radius |
-| Text area | `96–120 px` high |
-| Primary button | `48 px` high, `8 px` radius |
-| Secondary button | `44 px` high, `8 px` radius |
-| Status chip | `28–32 px` high |
-| Table row | Minimum `52 px` |
-| Card | `12 px` radius and `24 px` padding |
-| Spacing | Multiples of `8 px` |
-| Mobile touch target | Minimum `44 × 44 px` |
-
-### Components
-
-- Search/filters
-- Priority/status/assignee
-- Table/cards
-- Detail drawer
-- Public response
-- Internal note
-- Moderation
-- Audit
-
-### Button Wording and Styling
-
-| Button label | Type | Height | Font | Visual treatment |
-|---|---|---:|---|---|
-| ****Assign**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Respond**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Change Status**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Moderate**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Close**** | Danger | 48 px | `15–16 px / 600` | Error red `#B91C1C` |
-
-### Required States
-
-- No result
-- Concurrent update
-- Response failure
-- Abusive content
-- Restricted attachment
-- Loading/error
-
-### Mobile Behaviour
-
-List first; detail full screen.
-
-### Suggested API Interaction
-
-```text
-GET /api/admin/feedback
-PATCH /api/admin/feedback/:id
-POST /api/admin/feedback/:id/replies
-POST /api/admin/feedback/:id/moderate
-```
-
-### Security and Business Rules
-
-Every assignment/moderation/status change needs reason and audit.
+- **Components:** search/filter · priority/status/assignee · table/cards · detail drawer · response · internal note · audit
+- **Buttons:** Assign, Respond, Change Status, Moderate (secondary) · Close (danger)
+- **States:** no result, concurrent update, response failure, restricted attachment, loading/error
+- **Mobile:** list first, details open full screen
+- **API:** `GET /api/admin/feedback`, `PATCH /api/admin/feedback/:id`, reply/moderation endpoints
+- **Rule:** every assignment, moderation, and status change requires reason and audit
 
 ---
 
 ## 5. Doctor Prescription Editor
+`/doctor/consultations/:consultationId/prescription` · **Authorized Doctor** · Create a prescription linked to a valid consultation.
 
-**Route:** `/doctor/consultations/:consultationId/prescription`  
-**Primary roles:** Authorized Doctor  
-**Purpose:** Create a prescription linked to a valid consultation.
+![Doctor Prescription Editor](images/md-sher-ali/05-doctor-prescription-editor.png)
 
-![Doctor Prescription Editor](../images/md-sher-ali/05-doctor-prescription-editor.png)
-
-*Figure 5: Final desktop layout for Doctor Prescription Editor.*
-
-### Exact Layout and Typography
-
-| UI element | Exact specification |
-|---|---|
-| Desktop canvas | `1440 × 900 px` |
-| Sidebar | `240 px` wide |
-| Top navigation | `64 px` high |
-| Page padding | `32 px` from the content edge |
-| Page title | `32 px / 700` |
-| Purpose/supporting text | `14 px / 400` |
-| Card title | `18 px / 600` |
-| Field label | `14 px / 600` |
-| Body/input text | `16 px / 400` |
-| Supporting/error text | `12–14 px / 400–600` |
-| Input/select | `48 px` high, `8 px` radius |
-| Text area | `96–120 px` high |
-| Primary button | `48 px` high, `8 px` radius |
-| Secondary button | `44 px` high, `8 px` radius |
-| Status chip | `28–32 px` high |
-| Table row | Minimum `52 px` |
-| Card | `12 px` radius and `24 px` padding |
-| Spacing | Multiples of `8 px` |
-| Mobile touch target | Minimum `44 × 44 px` |
-
-### Components
-
-- Patient/consultation context
-- Allergy warning
-- Diagnosis
-- Repeating medicine rows
-- Advice/follow-up
-- Unsaved warning
-
-### Button Wording and Styling
-
-| Button label | Type | Height | Font | Visual treatment |
-|---|---|---:|---|---|
-| ****Add Medicine**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Save Draft**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Preview**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Issue Prescription**** | Primary | 48 px | `15–16 px / 600` | Primary teal `#0F766E` |
-
-### Required States
-
-- Missing dosage
-- Allergy warning
-- Duplicate medicine
-- Invalid consultation
-- Draft/success/failure
-
-### Mobile Behaviour
-
-Medicine rows become cards; sticky actions.
-
-### Suggested API Interaction
-
-```text
-GET /api/consultations/:id
-POST /api/prescriptions
-PUT /api/prescriptions/:id
-POST /api/prescriptions/:id/issue
-```
-
-### Security and Business Rules
-
-Only authorized doctor; server validates consultation/patient relationship.
+- **Components:** patient/consultation context · allergy warning · diagnosis · medicine rows · advice/follow-up
+- **Buttons:** Add Medicine, Save Draft, Preview (secondary) · Issue Prescription (primary)
+- **States:** missing dosage, allergy warning, duplicate medicine, invalid consultation, draft/success/failure
+- **Mobile:** medicine rows become cards, actions stay sticky
+- **API:** `GET /api/consultations/:id`, `POST/PUT /api/prescriptions`, `POST /api/prescriptions/:id/issue`
+- **Rule:** only an authorized doctor; consultation/patient relationship validated by server
 
 ---
 
 ## 6. Prescription Preview and Issue
+`/doctor/prescriptions/:id/preview` · **Authorized Doctor** · Review the final document before issuing.
 
-**Route:** `/doctor/prescriptions/:id/preview`  
-**Primary roles:** Authorized Doctor  
-**Purpose:** Review the final document before issue.
+![Prescription Preview and Issue](images/md-sher-ali/06-prescription-preview-and-issue.png)
 
-![Prescription Preview and Issue](../images/md-sher-ali/06-prescription-preview-and-issue.png)
-
-*Figure 6: Final desktop layout for Prescription Preview and Issue.*
-
-### Exact Layout and Typography
-
-| UI element | Exact specification |
-|---|---|
-| Desktop canvas | `1440 × 900 px` |
-| Sidebar | `240 px` wide |
-| Top navigation | `64 px` high |
-| Page padding | `32 px` from the content edge |
-| Page title | `32 px / 700` |
-| Purpose/supporting text | `14 px / 400` |
-| Card title | `18 px / 600` |
-| Field label | `14 px / 600` |
-| Body/input text | `16 px / 400` |
-| Supporting/error text | `12–14 px / 400–600` |
-| Input/select | `48 px` high, `8 px` radius |
-| Text area | `96–120 px` high |
-| Primary button | `48 px` high, `8 px` radius |
-| Secondary button | `44 px` high, `8 px` radius |
-| Status chip | `28–32 px` high |
-| Table row | Minimum `52 px` |
-| Card | `12 px` radius and `24 px` padding |
-| Spacing | Multiples of `8 px` |
-| Mobile touch target | Minimum `44 × 44 px` |
-
-### Components
-
-- Document preview
-- Patient/doctor
-- Diagnosis
-- Medicine table
-- Advice
-- Signature declaration
-
-### Button Wording and Styling
-
-| Button label | Type | Height | Font | Visual treatment |
-|---|---|---:|---|---|
-| ****Back to Edit**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Issue Prescription**** | Primary | 48 px | `15–16 px / 600` | Primary teal `#0F766E` |
-
-### Required States
-
-- Incomplete
-- Invalid consultation
-- Issuing
-- Duplicate issue
-- Success
-
-### Mobile Behaviour
-
-Readable document and full-width final action.
-
-### Suggested API Interaction
-
-```text
-GET /api/prescriptions/:id
-POST /api/prescriptions/:id/issue
-```
-
-### Security and Business Rules
-
-Issued record is immutable or versioned; use idempotency.
+- **Components:** document preview · patient/doctor · diagnosis · medicine table · advice · signature declaration
+- **Buttons:** Back to Edit (secondary) · Issue Prescription (primary)
+- **States:** incomplete, invalid consultation, issuing, duplicate issue, success
+- **Mobile:** readable document, full-width issue button
+- **API:** `GET /api/prescriptions/:id`, `POST /api/prescriptions/:id/issue`
+- **Rule:** issued prescriptions are immutable or versioned; duplicate issue blocked
 
 ---
 
 ## 7. Patient Prescription List
+`/prescriptions` · **Student/Patient** · View personal issued prescriptions.
 
-**Route:** `/prescriptions`  
-**Primary roles:** Student/Patient  
-**Purpose:** View own issued prescriptions.
+![Patient Prescription List](images/md-sher-ali/07-patient-prescription-list.png)
 
-![Patient Prescription List](../images/md-sher-ali/07-patient-prescription-list.png)
-
-*Figure 7: Final desktop layout for Patient Prescription List.*
-
-### Exact Layout and Typography
-
-| UI element | Exact specification |
-|---|---|
-| Desktop canvas | `1440 × 900 px` |
-| Sidebar | `240 px` wide |
-| Top navigation | `64 px` high |
-| Page padding | `32 px` from the content edge |
-| Page title | `32 px / 700` |
-| Purpose/supporting text | `14 px / 400` |
-| Card title | `18 px / 600` |
-| Field label | `14 px / 600` |
-| Body/input text | `16 px / 400` |
-| Supporting/error text | `12–14 px / 400–600` |
-| Input/select | `48 px` high, `8 px` radius |
-| Text area | `96–120 px` high |
-| Primary button | `48 px` high, `8 px` radius |
-| Secondary button | `44 px` high, `8 px` radius |
-| Status chip | `28–32 px` high |
-| Table row | Minimum `52 px` |
-| Card | `12 px` radius and `24 px` padding |
-| Spacing | Multiples of `8 px` |
-| Mobile touch target | Minimum `44 × 44 px` |
-
-### Components
-
-- Filters
-- Prescription cards
-- Number/date/doctor/status
-- Safe summary
-- Pagination
-
-### Button Wording and Styling
-
-| Button label | Type | Height | Font | Visual treatment |
-|---|---|---:|---|---|
-| ****View**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Download PDF**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****View Related Visit**** | Primary | 48 px | `15–16 px / 600` | Primary teal `#0F766E` |
-
-### Required States
-
-- Empty
-- Download failure
-- Loading/error
-- Corrected/versioned status
-
-### Mobile Behaviour
-
-One-column cards.
-
-### Suggested API Interaction
-
-```text
-GET /api/prescriptions/me
-```
-
-### Security and Business Rules
-
-Owner-only access.
+- **Components:** search/date filter · prescription cards · number/date/doctor/status · safe summary
+- **Buttons:** View, Download PDF (secondary) · View Related Visit (primary)
+- **States:** empty, download failure, loading/error, corrected/versioned status
+- **Mobile:** one-column cards
+- **API:** `GET /api/prescriptions/me`
+- **Rule:** owner-only access
 
 ---
 
 ## 8. Patient Prescription Detail
+`/prescriptions/:id` · **Patient Owner/Authorized Doctor/Limited Pharmacist** · Display the issued prescription safely.
 
-**Route:** `/prescriptions/:id`  
-**Primary roles:** Patient owner; authorized doctor; pharmacist limited view  
-**Purpose:** Display the issued prescription safely.
+![Patient Prescription Detail](images/md-sher-ali/08-patient-prescription-detail.png)
 
-![Patient Prescription Detail](../images/md-sher-ali/08-patient-prescription-detail.png)
-
-*Figure 8: Final desktop layout for Patient Prescription Detail.*
-
-### Exact Layout and Typography
-
-| UI element | Exact specification |
-|---|---|
-| Desktop canvas | `1440 × 900 px` |
-| Sidebar | `240 px` wide |
-| Top navigation | `64 px` high |
-| Page padding | `32 px` from the content edge |
-| Page title | `32 px / 700` |
-| Purpose/supporting text | `14 px / 400` |
-| Card title | `18 px / 600` |
-| Field label | `14 px / 600` |
-| Body/input text | `16 px / 400` |
-| Supporting/error text | `12–14 px / 400–600` |
-| Input/select | `48 px` high, `8 px` radius |
-| Text area | `96–120 px` high |
-| Primary button | `48 px` high, `8 px` radius |
-| Secondary button | `44 px` high, `8 px` radius |
-| Status chip | `28–32 px` high |
-| Table row | Minimum `52 px` |
-| Card | `12 px` radius and `24 px` padding |
-| Spacing | Multiples of `8 px` |
-| Mobile touch target | Minimum `44 × 44 px` |
-
-### Components
-
-- Metadata
-- Role-safe patient/doctor info
-- Medicine table
-- Advice
-- Signature/reference
-- Download/print
-
-### Button Wording and Styling
-
-| Button label | Type | Height | Font | Visual treatment |
-|---|---|---:|---|---|
-| ****Download PDF**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Print**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****View Related Visit**** | Primary | 48 px | `15–16 px / 600` | Primary teal `#0F766E` |
-
-### Required States
-
-- Denied
-- PDF failure
-- Corrected/versioned
-- Loading/error
-
-### Mobile Behaviour
-
-Document card; controlled horizontal table if needed.
-
-### Suggested API Interaction
-
-```text
-GET /api/prescriptions/:id
-GET /api/prescriptions/:id/pdf
-```
-
-### Security and Business Rules
-
-Pharmacist receives dispensing-required fields only.
+- **Components:** metadata · role-safe patient/doctor details · medicine table · advice · signature/reference
+- **Buttons:** Download PDF, Print (secondary) · View Related Visit (primary)
+- **States:** permission denied, PDF failure, corrected/versioned record, loading/error
+- **Mobile:** document card, controlled table scrolling
+- **API:** `GET /api/prescriptions/:id`, `GET /api/prescriptions/:id/pdf`
+- **Rule:** pharmacist receives dispensing-required fields only
 
 ---
 
 ## 9. Pharmacist Verification and Dispensing
+`/pharmacy/prescriptions` · **Pharmacist** · Verify a prescription and record medicine dispensing.
 
-**Route:** `/pharmacy/prescriptions`  
-**Primary roles:** Pharmacist  
-**Purpose:** Verify issued prescription and record medicine distribution.
+![Pharmacist Verification and Dispensing](images/md-sher-ali/09-pharmacist-verification-and-dispensing.png)
 
-![Pharmacist Verification and Dispensing](../images/md-sher-ali/09-pharmacist-verification-and-dispensing.png)
-
-*Figure 9: Final desktop layout for Pharmacist Verification and Dispensing.*
-
-### Exact Layout and Typography
-
-| UI element | Exact specification |
-|---|---|
-| Desktop canvas | `1440 × 900 px` |
-| Sidebar | `240 px` wide |
-| Top navigation | `64 px` high |
-| Page padding | `32 px` from the content edge |
-| Page title | `32 px / 700` |
-| Purpose/supporting text | `14 px / 400` |
-| Card title | `18 px / 600` |
-| Field label | `14 px / 600` |
-| Body/input text | `16 px / 400` |
-| Supporting/error text | `12–14 px / 400–600` |
-| Input/select | `48 px` high, `8 px` radius |
-| Text area | `96–120 px` high |
-| Primary button | `48 px` high, `8 px` radius |
-| Secondary button | `44 px` high, `8 px` radius |
-| Status chip | `28–32 px` high |
-| Table row | Minimum `52 px` |
-| Card | `12 px` radius and `24 px` padding |
-| Spacing | Multiples of `8 px` |
-| Mobile touch target | Minimum `44 × 44 px` |
-
-### Components
-
-- Search
-- Verification status
-- Minimum patient identifier
-- Medicine availability
-- Dispense quantity
-- Expired/out-of-stock warning
-- Stock preview
-
-### Button Wording and Styling
-
-| Button label | Type | Height | Font | Visual treatment |
-|---|---|---:|---|---|
-| ****Search**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Confirm Dispensing**** | Secondary | 44 px | `15–16 px / 600` | White with teal/border |
-| ****Print Receipt if supported**** | Primary | 48 px | `15–16 px / 600` | Primary teal `#0F766E` |
-
-### Required States
-
-- Not found
-- Unissued/invalid
-- Already dispensed
-- Out of stock/expired
-- Concurrent stock change
-- Success/failure
-
-### Mobile Behaviour
-
-Medicine rows become cards; sticky confirmation.
-
-### Suggested API Interaction
-
-```text
-GET /api/pharmacy/prescriptions/:reference
-POST /api/prescriptions/:id/dispense
-```
-
-### Security and Business Rules
-
-Dispensing and stock deduction use one transaction; no complete EHR access.
+- **Components:** search · validity status · patient confirmation · medicine availability · dispense quantity · stock preview
+- **Buttons:** Search, Confirm Dispensing (secondary) · Print Receipt (primary)
+- **States:** not found, invalid/unissued, already dispensed, expired/out of stock, concurrent update, success/failure
+- **Mobile:** medicine rows become cards, sticky Confirm Dispensing
+- **API:** `GET /api/pharmacy/prescriptions/:reference`, `POST /api/prescriptions/:id/dispense`
+- **Rule:** dispensing and stock deduction use one transaction; no complete EHR access
 
 ---
 
 ## Member Completion Checklist
 
-- [ ] Every screen matches the shared JU_FIX colour and typography system.
-- [ ] All buttons use the documented labels and sizes.
-- [ ] Desktop, tablet, and mobile behaviour is implemented.
-- [ ] Backend RBAC and ownership checks are tested.
-- [ ] Loading, empty, error, success, disabled, and permission-denied states are implemented.
-- [ ] Screenshots and implementation notes are added to the Wiki.
-- [ ] Code follows Prettier, ESLint, JSDoc/TSDoc, DRY, KISS, and single-responsibility rules.
+- [ ] Every screen matches the shared colour/typography system
+- [ ] All buttons use documented labels and sizes
+- [ ] Desktop, tablet, and mobile behaviour implemented
+- [ ] Backend RBAC and ownership checks tested
+- [ ] Loading, empty, error, success, disabled, permission-denied states implemented
+- [ ] Screenshots and implementation notes added to the Wiki
+- [ ] Code follows Prettier, ESLint, JSDoc/TSDoc, DRY, KISS, single-responsibility rules
+
 
 
 # Appointment Booking & Scheduling and Doctor Duty Roster & Availability
