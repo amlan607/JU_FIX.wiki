@@ -499,12 +499,11 @@ Final page-layout designs for the assigned JU_FIX features.
 - [ ] Screenshots and implementation notes added to the Wiki
 - [ ] Code follows Prettier, ESLint, JSDoc/TSDoc, DRY, KISS, single-responsibility rules
 
-# Amlan Dutta Rahul — UI Interface Designs
+# Admin Dashboard and Medicine Inventory and Pharmacy Stock Management UI design
 
-## Assigned Features
+## Designed by
 
-- Admin Dashboard and Reporting
-- Medicine Inventory and Pharmacy Stock Management
+- Amlan Dutta Rahul, Roll-360
 
 ---
 
