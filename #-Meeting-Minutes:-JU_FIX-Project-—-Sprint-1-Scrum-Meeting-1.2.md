@@ -1,4 +1,4 @@
-# Meeting Minutes: JU_FIX Project — Sprint 1 Meeting 1.2
+Meeting Minutes: JU_FIX Project — Sprint 1 Meeting 1.2
 
 **Date:** August 24, 2026
 **Location:** Lab 302
