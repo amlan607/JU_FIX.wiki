@@ -6,7 +6,7 @@
 
 | **DATE:** | **START TIME:** | **END TIME:** | **MEETING PLATFORM:** |
 |---|---|---|---|
-| September 1, 2026 | 9:00 PM | 9:50 PM | Discord Voice Channel |
+| August 29, 2026 | 9:00 PM | 9:50 PM | Discord Voice Channel |
 
 **ATTENDEES:** Oywon, Nabin, Ziad, Md Sher Ali, Amlan, Shadman
 
